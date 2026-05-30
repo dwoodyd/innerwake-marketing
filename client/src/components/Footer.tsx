@@ -1,0 +1,129 @@
+/* ============================================================
+   INNER WAKE — Footer
+   Void Luminism: Small. Quiet. Three things.
+   ============================================================ */
+export default function Footer() {
+  return (
+    <footer
+      style={{
+        position: "relative",
+        zIndex: 1,
+        padding: "3rem 2rem 4rem",
+        borderTop: "1px solid rgba(212, 168, 67, 0.08)",
+      }}
+    >
+      <div
+        style={{
+          maxWidth: 900,
+          margin: "0 auto",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "1.5rem",
+          textAlign: "center",
+        }}
+      >
+        {/* Wordmark */}
+        <p
+          style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: "1rem",
+            fontWeight: 600,
+            color: "rgba(240, 236, 224, 0.4)",
+            letterSpacing: "0.08em",
+          }}
+        >
+          Inner Wake
+        </p>
+
+        {/* Three footer items */}
+        <div
+          style={{
+            display: "flex",
+            gap: "clamp(1rem, 4vw, 3rem)",
+            flexWrap: "wrap",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <a
+            href="https://soulengineer.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: "0.65rem",
+              fontWeight: 300,
+              letterSpacing: "0.15em",
+              textTransform: "uppercase",
+              color: "rgba(122, 112, 96, 0.7)",
+              textDecoration: "none",
+              transition: "color 200ms ease",
+            }}
+            onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "#d4a843")}
+            onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "rgba(122, 112, 96, 0.7)")}
+          >
+            An app from Soul Engineer →
+          </a>
+
+          <span style={{ color: "rgba(122, 112, 96, 0.3)", fontSize: "0.5rem" }}>◉</span>
+
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "0.8rem",
+              fontStyle: "italic",
+              color: "rgba(122, 112, 96, 0.6)",
+            }}
+          >
+            Companion book: <em>Before the Words</em> by DeWayne Woods
+          </p>
+        </div>
+
+        {/* Legal links */}
+        <div
+          style={{
+            display: "flex",
+            gap: "1.5rem",
+            flexWrap: "wrap",
+            justifyContent: "center",
+          }}
+        >
+          {["Privacy", "Terms", "Contact"].map((item) => (
+            <a
+              key={item}
+              href={`https://innerwake.live/${item.toLowerCase()}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: "0.6rem",
+                fontWeight: 300,
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                color: "rgba(74, 68, 56, 0.6)",
+                textDecoration: "none",
+                transition: "color 200ms ease",
+              }}
+              onMouseEnter={(e) => ((e.target as HTMLElement).style.color = "rgba(122, 112, 96, 0.9)")}
+              onMouseLeave={(e) => ((e.target as HTMLElement).style.color = "rgba(74, 68, 56, 0.6)")}
+            >
+              {item}
+            </a>
+          ))}
+        </div>
+
+        {/* Sigil */}
+        <p
+          style={{
+            color: "rgba(74, 68, 56, 0.3)",
+            fontSize: "1rem",
+            letterSpacing: "0.5em",
+          }}
+        >
+          ◉ ◈ ○ ◎ ✦
+        </p>
+      </div>
+    </footer>
+  );
+}

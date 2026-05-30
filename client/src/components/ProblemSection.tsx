@@ -1,0 +1,172 @@
+/* ============================================================
+   INNER WAKE — ProblemSection
+   Void Luminism: The problem felt, not stated.
+   Five energy state sigils animate in sequence.
+   ============================================================ */
+import { useEffect, useRef, useState } from "react";
+
+const STATES = [
+  { sigil: "◉", label: "Tight", delay: 0 },
+  { sigil: "◈", label: "Restless", delay: 200 },
+  { sigil: "○", label: "Flat", delay: 400 },
+  { sigil: "◎", label: "Open", delay: 600 },
+  { sigil: "✦", label: "Flowing", delay: 800 },
+];
+
+export default function ProblemSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [sigilsVisible, setSigilsVisible] = useState(false);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          setTimeout(() => setSigilsVisible(true), 600);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="problem"
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        position: "relative",
+        zIndex: 1,
+        padding: "8rem 2rem",
+        textAlign: "center",
+      }}
+    >
+      {/* Hairline divider */}
+      <div className="hairline" style={{ marginBottom: "4rem" }} />
+
+      {/* Poetry block */}
+      <div
+        style={{
+          maxWidth: 560,
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0)" : "translateY(32px)",
+          transition: "opacity 1000ms cubic-bezier(0.23, 1, 0.32, 1), transform 1000ms cubic-bezier(0.23, 1, 0.32, 1)",
+        }}
+      >
+        {[
+          "Most days, the thing you actually feel",
+          "goes unnamed.",
+          "",
+          "You wake. You begin. You push through.",
+          "And underneath, a current you don't have",
+          "words for.",
+        ].map((line, i) => (
+          <p
+            key={i}
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)",
+              fontWeight: line === "" ? 400 : 400,
+              fontStyle: "italic",
+              color: line === "" ? "transparent" : "rgba(240, 236, 224, 0.85)",
+              lineHeight: line === "" ? "0.8" : "1.8",
+              marginBottom: line === "" ? "1.2rem" : "0",
+              letterSpacing: "0.02em",
+              opacity: visible ? 1 : 0,
+              transform: visible ? "translateY(0)" : "translateY(16px)",
+              transition: `opacity 800ms ${i * 100}ms ease, transform 800ms ${i * 100}ms ease`,
+            }}
+          >
+            {line || "\u00A0"}
+          </p>
+        ))}
+      </div>
+
+      {/* Five state sigils */}
+      <div
+        style={{
+          display: "flex",
+          gap: "clamp(1.5rem, 4vw, 3rem)",
+          margin: "4rem 0",
+          alignItems: "center",
+          flexWrap: "wrap",
+          justifyContent: "center",
+        }}
+      >
+        {STATES.map((state, i) => (
+          <div
+            key={state.sigil}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "center",
+              gap: "0.75rem",
+              opacity: sigilsVisible ? 1 : 0,
+              transform: sigilsVisible ? "scale(1)" : "scale(0.8)",
+              transition: `opacity 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1)`,
+            }}
+          >
+            <span
+              style={{
+                fontSize: "clamp(1.8rem, 4vw, 2.5rem)",
+                color: "#d4a843",
+                textShadow: "0 0 20px rgba(212, 168, 67, 0.5)",
+                display: "block",
+                lineHeight: 1,
+              }}
+            >
+              {state.sigil}
+            </span>
+            <span
+              className="font-label"
+              style={{
+                color: "rgba(122, 112, 96, 0.8)",
+                fontSize: "0.6rem",
+                letterSpacing: "0.25em",
+              }}
+            >
+              {state.label}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Resolution */}
+      <div
+        style={{
+          maxWidth: 520,
+          opacity: visible ? 1 : 0,
+          transform: visible ? "translateY(0)" : "translateY(24px)",
+          transition: "opacity 1000ms 800ms ease, transform 1000ms 800ms ease",
+        }}
+      >
+        <p
+          style={{
+            fontFamily: "'Cormorant Garamond', serif",
+            fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)",
+            fontStyle: "italic",
+            color: "rgba(240, 236, 224, 0.85)",
+            lineHeight: 1.8,
+            letterSpacing: "0.02em",
+          }}
+        >
+          Inner Wake is the practice of giving that
+          <br />
+          current language — and then a way through.
+        </p>
+      </div>
+
+      <div className="hairline" style={{ marginTop: "4rem" }} />
+    </section>
+  );
+}
