@@ -13,6 +13,7 @@ export interface OrbState {
   description: string;
   sigil: string;
   orbImage: string;
+  orbVideo: string;
   // Color temperature for the ambient glow around the orb
   glowColor: string;
   // Animation character
@@ -27,6 +28,7 @@ export const ORB_STATES: OrbState[] = [
     description: "Contracted. Focused. Holding energy close.",
     sigil: "◉",
     orbImage: "/manus-storage/Tight_2a6ba914.webp",
+    orbVideo: "/manus-storage/TightMotion_2838a39c.mp4",
     glowColor: "rgba(180, 60, 20, 0.35)",
     animationClass: "orb-tight",
   },
@@ -37,6 +39,7 @@ export const ORB_STATES: OrbState[] = [
     description: "Agitated. Unsettled. Energy in motion.",
     sigil: "◈",
     orbImage: "/manus-storage/Restless_7161f4ed.webp",
+    orbVideo: "/manus-storage/Restless_Motion_202605311028_a26e547d.mp4",
     glowColor: "rgba(220, 140, 20, 0.4)",
     animationClass: "orb-restless",
   },
@@ -47,6 +50,7 @@ export const ORB_STATES: OrbState[] = [
     description: "Steady. Even. Balanced and calm.",
     sigil: "○",
     orbImage: "/manus-storage/Flat_2a351f5d.webp",
+    orbVideo: "/manus-storage/Flat_Motion_202605311034_3cf99507.mp4",
     glowColor: "rgba(180, 140, 40, 0.25)",
     animationClass: "orb-flat",
   },
@@ -57,6 +61,7 @@ export const ORB_STATES: OrbState[] = [
     description: "Expansive. Receptive. Open and available.",
     sigil: "◎",
     orbImage: "/manus-storage/Open_c10cc755.webp",
+    orbVideo: "/manus-storage/Open_Motion_202605311037_7ee94840.mp4",
     glowColor: "rgba(212, 168, 67, 0.45)",
     animationClass: "orb-open",
   },
@@ -67,6 +72,7 @@ export const ORB_STATES: OrbState[] = [
     description: "In flow. Effortless. Aligned and at ease.",
     sigil: "✦",
     orbImage: "/manus-storage/Flowing_0a9ddd22.webp",
+    orbVideo: "/manus-storage/Flowing_motion_202605311043_fbccd786.mp4",
     glowColor: "rgba(240, 200, 80, 0.55)",
     animationClass: "orb-flowing",
   },

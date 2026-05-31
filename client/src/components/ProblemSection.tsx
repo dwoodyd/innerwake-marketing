@@ -8,6 +8,7 @@ import { ORB_STATES } from "@/lib/states";
 
 const STATES = ORB_STATES.map((s, i) => ({
   orbImage: s.orbImage,
+  orbVideo: s.orbVideo,
   label: s.label,
   tagline: s.tagline,
   delay: i * 200,
@@ -116,16 +117,21 @@ export default function ProblemSection() {
               transition: `opacity 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1)`,
             }}
           >
-            {/* Living Orb image for this state */}
-            <img
-              src={state.orbImage}
-              alt={state.label}
+            {/* Living Orb motion video for this state */}
+            <video
+              src={state.orbVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              poster={state.orbImage}
               style={{
                 width: "clamp(64px, 10vw, 88px)",
                 height: "clamp(64px, 10vw, 88px)",
                 objectFit: "contain",
                 mixBlendMode: "screen",
                 filter: "drop-shadow(0 0 14px rgba(212, 168, 67, 0.35))",
+                borderRadius: "50%",
               }}
             />
             <span
