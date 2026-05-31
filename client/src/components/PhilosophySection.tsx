@@ -8,15 +8,14 @@ import { useEffect, useRef, useState } from "react";
 import { ORB_VIDEOS } from "@/lib/states";
 
 const LINES = [
-  "You are not broken.",
+  "No one figures this out once",
+  "and stays figured out.",
   "",
-  "You are not behind.",
+  "The work isn't",
+  "getting somewhere.",
   "",
-  "You are simply a human being,",
-  "being human.",
-  "",
-  "Sometimes the next clear thought",
-  "is only one breath away.",
+  "The work is",
+  "the returning.",
 ];
 
 export default function PhilosophySection() {
@@ -132,7 +131,7 @@ export default function PhilosophySection() {
             return <div key={i} style={{ height: "1.5rem" }} />;
           }
 
-          const isStrong = line === "You are not broken." || line === "You are not behind.";
+          const isStrong = line === "No one figures this out once" || line === "The work is";
           const delay = i * 120;
 
           return (
