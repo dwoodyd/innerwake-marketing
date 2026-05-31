@@ -3,6 +3,7 @@
    Void Luminism: Persistent CTA, appears after 60% scroll.
    ============================================================ */
 import { useEffect, useState } from "react";
+import { MASTER_MARK } from "@/lib/states";
 
 export default function FloatingCTA() {
   const [visible, setVisible] = useState(false);
@@ -29,7 +30,7 @@ export default function FloatingCTA() {
         pointerEvents: visible ? "auto" : "none",
       }}
     >
-      <a
+        <a
         href="https://innerwake.live"
         target="_blank"
         rel="noopener noreferrer"
@@ -39,9 +40,13 @@ export default function FloatingCTA() {
           boxShadow: "0 8px 40px rgba(212, 168, 67, 0.25)",
           fontSize: "0.65rem",
           padding: "0.75rem 1.5rem",
+          display: "flex",
+          alignItems: "center",
+          gap: "0.5rem",
         }}
         aria-label="Begin your practice — $99 for life"
       >
+        <img src={MASTER_MARK} alt="" aria-hidden="true" style={{ width: 18, height: 18, objectFit: "contain" }} />
         <span>Begin — $99</span>
       </a>
     </div>

@@ -4,14 +4,14 @@
    Five energy state sigils animate in sequence.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
+import { ORB_STATES } from "@/lib/states";
 
-const STATES = [
-  { sigil: "◉", label: "Tight", delay: 0 },
-  { sigil: "◈", label: "Restless", delay: 200 },
-  { sigil: "○", label: "Flat", delay: 400 },
-  { sigil: "◎", label: "Open", delay: 600 },
-  { sigil: "✦", label: "Flowing", delay: 800 },
-];
+const STATES = ORB_STATES.map((s, i) => ({
+  sigil: s.sigil,
+  label: s.label,
+  tagline: s.tagline,
+  delay: i * 200,
+}));
 
 export default function ProblemSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -136,6 +136,20 @@ export default function ProblemSection() {
               }}
             >
               {state.label}
+            </span>
+            <span
+              style={{
+                fontFamily: "'Cormorant Garamond', Georgia, serif",
+                fontStyle: "italic",
+                fontSize: "0.72rem",
+                color: "rgba(212, 168, 67, 0.5)",
+                letterSpacing: "0.02em",
+                maxWidth: "80px",
+                textAlign: "center",
+                lineHeight: 1.4,
+              }}
+            >
+              {state.tagline}
             </span>
           </div>
         ))}

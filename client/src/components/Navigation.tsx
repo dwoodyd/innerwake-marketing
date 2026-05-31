@@ -3,6 +3,7 @@
    Void Luminism: minimal floating nav, fades in on scroll
    ============================================================ */
 import { useEffect, useState } from "react";
+import { MASTER_MARK } from "@/lib/states";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -40,22 +41,36 @@ export default function Navigation() {
         }}
         aria-label="Main navigation"
       >
-        {/* Wordmark */}
+        {/* Wordmark + Orb mark */}
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "1.1rem",
-            fontWeight: 600,
-            color: "#f0ece0",
-            letterSpacing: "0.08em",
+            display: "flex",
+            alignItems: "center",
+            gap: "0.6rem",
             background: "none",
             border: "none",
             cursor: "pointer",
             padding: 0,
           }}
         >
-          Inner Wake
+          <img
+            src={MASTER_MARK}
+            alt=""
+            aria-hidden="true"
+            style={{ width: 28, height: 28, objectFit: "contain", opacity: 0.85 }}
+          />
+          <span
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "1.1rem",
+              fontWeight: 600,
+              color: "#f0ece0",
+              letterSpacing: "0.08em",
+            }}
+          >
+            Inner Wake
+          </span>
         </button>
 
         {/* Desktop nav links */}

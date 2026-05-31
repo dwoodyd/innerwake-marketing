@@ -2,6 +2,8 @@
    INNER WAKE — Footer
    Void Luminism: Small. Quiet. Three things.
    ============================================================ */
+import { MASTER_MARK } from "@/lib/states";
+
 export default function Footer() {
   return (
     <footer
@@ -23,18 +25,27 @@ export default function Footer() {
           textAlign: "center",
         }}
       >
-        {/* Wordmark */}
-        <p
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "1rem",
-            fontWeight: 600,
-            color: "rgba(240, 236, 224, 0.4)",
-            letterSpacing: "0.08em",
-          }}
-        >
-          Inner Wake
-        </p>
+        {/* Wordmark + Orb */}
+        <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", opacity: 0.4 }}>
+          <img
+            src={MASTER_MARK}
+            alt=""
+            aria-hidden="true"
+            style={{ width: 32, height: 32, objectFit: "contain" }}
+          />
+          <p
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "1rem",
+              fontWeight: 600,
+              color: "rgba(240, 236, 224, 1)",
+              letterSpacing: "0.08em",
+              margin: 0,
+            }}
+          >
+            Inner Wake
+          </p>
+        </div>
 
         {/* Three footer items */}
         <div
