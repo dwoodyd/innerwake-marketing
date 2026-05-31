@@ -78,8 +78,8 @@ export default function PhilosophySection() {
             transition: "opacity 2000ms ease",
           }}
         >
-          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
           <source src={ORB_VIDEOS.hero} type="video/mp4" />
+          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
         </video>
 
         {/* Radial vignette — darkens edges, focuses center */}

@@ -84,7 +84,7 @@ export default function HeroSection() {
             transition: "opacity 600ms ease",
           }}
         >
-          <source src={ORB_VIDEOS.hero} type="video/mp4" />
+          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
         </video>
 
         {/* State-specific PNG backgrounds — cross-fade in on selection */}
