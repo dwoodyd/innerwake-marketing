@@ -537,6 +537,18 @@ html {
 }
 
 /* Mobile responsive improvements */
+/* Toolkit grid — 4×2 desktop, 2×4 tablet, 1×8 mobile */
+@media (max-width: 900px) {
+  .toolkit-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+@media (max-width: 480px) {
+  .toolkit-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 @media (max-width: 640px) {
   .btn-gold {
     padding: 0.875rem 1.75rem;

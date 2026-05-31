@@ -110,16 +110,17 @@ export default function ToolkitSection() {
         </h2>
       </div>
 
-      {/* Tool grid */}
+      {/* Tool grid — 4×2 on desktop, 2×4 on tablet, 1×8 on mobile */}
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+          gridTemplateColumns: "repeat(4, 1fr)",
           gap: "1px",
-          maxWidth: 900,
+          maxWidth: 1100,
           margin: "0 auto",
           background: "rgba(212, 168, 67, 0.08)",
         }}
+        className="toolkit-grid"
       >
         {TOOLS.map((tool, i) => (
           <div
