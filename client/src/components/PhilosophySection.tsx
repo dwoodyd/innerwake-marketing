@@ -87,10 +87,11 @@ export default function PhilosophySection() {
               inset: 0,
               width: "100%",
               height: "100%",
-              objectFit: "cover",
+              objectFit: "contain",
               objectPosition: "center center",
               opacity: visible ? 0.45 : 0,
               transition: "opacity 2000ms ease",
+              maxWidth: "100vw",
             }}
           />
         ) : (
@@ -106,10 +107,11 @@ export default function PhilosophySection() {
               inset: 0,
               width: "100%",
               height: "100%",
-              objectFit: "cover",
+              objectFit: "contain",
               objectPosition: "center center",
               opacity: visible ? 0.45 : 0,
               transition: "opacity 2000ms ease",
+              maxWidth: "100vw",
             }}
           >
             <source src={ORB_VIDEOS.hero} type="video/mp4" />

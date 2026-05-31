@@ -67,6 +67,7 @@ export default function Navigation() {
               fontWeight: 600,
               color: "#f0ece0",
               letterSpacing: "0.08em",
+              whiteSpace: "nowrap",
             }}
           >
             Inner Wake
