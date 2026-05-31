@@ -1,6 +1,7 @@
 /* ============================================================
    INNER WAKE — FloatingCTA
-   Void Luminism: Persistent CTA, appears after 60% scroll.
+   Void Luminism: Persistent CTA, appears after 25% scroll.
+   Scrolls to pricing section — neutral copy, lets pricing sell.
    ============================================================ */
 import { useEffect, useState } from "react";
 import { MASTER_MARK } from "@/lib/states";
@@ -17,6 +18,11 @@ export default function FloatingCTA() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  const scrollToPricing = (e: React.MouseEvent) => {
+    e.preventDefault();
+    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <div
       style={{
@@ -30,25 +36,24 @@ export default function FloatingCTA() {
         pointerEvents: visible ? "auto" : "none",
       }}
     >
-        <a
-        href="https://innerwake.live"
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        onClick={scrollToPricing}
         className="btn-gold"
         style={{
-          textDecoration: "none",
           boxShadow: "0 8px 40px rgba(212, 168, 67, 0.25)",
           fontSize: "0.65rem",
           padding: "0.75rem 1.5rem",
           display: "flex",
           alignItems: "center",
           gap: "0.5rem",
+          border: "none",
+          cursor: "pointer",
         }}
-        aria-label="Begin your practice — $99 for life"
+        aria-label="View pricing"
       >
         <img src={MASTER_MARK} alt="" aria-hidden="true" style={{ width: 18, height: 18, objectFit: "contain" }} />
-        <span>Begin — $99</span>
-      </a>
+        <span>BEGIN</span>
+      </button>
     </div>
   );
 }

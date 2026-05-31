@@ -5,7 +5,19 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 
-const CURRENTS = [
+interface Current {
+  emoji: string;
+  sigil: string;
+  name: string;
+  comingSoon?: boolean;
+  tagline: string;
+  description: string;
+  color: string;
+  animation: string;
+  bg: string;
+}
+
+const CURRENTS: Current[] = [
   {
     emoji: "💰",
     sigil: "◈",
@@ -21,6 +33,7 @@ const CURRENTS = [
     emoji: "🌱",
     sigil: "✦",
     name: "Self",
+    comingSoon: true,
     tagline: "Know yourself. Trust yourself. Become yourself.",
     description:
       "The self-current is the one that runs beneath everything. When it's blocked, nothing else flows. When it's open, the rest follows.",
@@ -32,6 +45,7 @@ const CURRENTS = [
     emoji: "⚡",
     sigil: "◉",
     name: "Energy",
+    comingSoon: true,
     tagline: "Restore. Sustain. Ignite.",
     description:
       "Energy isn't just physical. It's the felt sense of aliveness — or its absence. The Energy current tracks what drains you and what restores you.",
@@ -43,6 +57,7 @@ const CURRENTS = [
     emoji: "🤝",
     sigil: "◎",
     name: "Relationship",
+    comingSoon: true,
     tagline: "Connect. Repair. Deepen.",
     description:
       "Every relationship has a current. Inner Wake helps you feel where yours is — tight, flowing, blocked, or opening — and find language for what's underneath.",
@@ -54,6 +69,7 @@ const CURRENTS = [
     emoji: "🌿",
     sigil: "○",
     name: "Health",
+    comingSoon: true,
     tagline: "Listen. Restore. Honor.",
     description:
       "The body has its own current. Health isn't a destination — it's a practice of listening to what's asking to be felt, and responding with care.",
@@ -322,6 +338,27 @@ export default function FiveCurrentsSection() {
             >
               {current.description}
             </p>
+
+            {/* Coming Soon badge */}
+            {current.comingSoon && (
+              <div
+                style={{
+                  position: "absolute",
+                  top: "1.5rem",
+                  right: "1.5rem",
+                  border: "1px solid rgba(240, 236, 224, 0.15)",
+                  padding: "0.2rem 0.65rem",
+                  borderRadius: "2px",
+                  fontFamily: "'Inter', sans-serif",
+                  fontSize: "0.52rem",
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "rgba(240, 236, 224, 0.3)",
+                }}
+              >
+                Coming Soon
+              </div>
+            )}
 
             {/* Panel number */}
             <p

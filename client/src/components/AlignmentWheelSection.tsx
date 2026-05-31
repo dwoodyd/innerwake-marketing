@@ -462,7 +462,7 @@ export default function AlignmentWheelSection() {
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
               >
-                <span>Begin your practice — $99 for life</span>
+                <span>Begin your practice</span>
               </button>
               <button
                 className="btn-ghost-gold"

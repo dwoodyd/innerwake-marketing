@@ -7,6 +7,12 @@
    text floats over it. State PNGs cross-fade as full-bleed
    background images on selection.
 
+   Cursor interaction: a radial halo overlay tracks cursor
+   proximity to the center. Within 200px → full warm response
+   (halo expands, color warms). 200–500px → partial falloff.
+   Beyond 500px → resting state. 400–600ms ease. Reduced-motion
+   respected.
+
    Voice doctrine: state descriptions are used verbatim. Never soften.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
@@ -15,8 +21,48 @@ import { ORB_STATES, ORB_VIDEOS, MASTER_MARK, type OrbState } from "@/lib/states
 export default function HeroSection() {
   const [activeState, setActiveState] = useState<OrbState | null>(null);
   const [transitioning, setTransitioning] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  // Cursor halo state: 0 = resting, 1 = full response
+  const [cursorInfluence, setCursorInfluence] = useState(0);
+  const prefersReducedMotion = useRef(
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+
+  // Cursor-response interaction
+  useEffect(() => {
+    if (prefersReducedMotion.current) return;
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const handleMouseMove = (e: MouseEvent) => {
+      const rect = section.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = e.clientX - cx;
+      const dy = e.clientY - cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+
+      // Full response within 200px, falloff to 500px, zero beyond
+      const influence = dist <= 200
+        ? 1
+        : dist <= 500
+        ? 1 - (dist - 200) / 300
+        : 0;
+
+      setCursorInfluence(influence);
+    };
+
+    const handleMouseLeave = () => setCursorInfluence(0);
+
+    section.addEventListener("mousemove", handleMouseMove, { passive: true });
+    section.addEventListener("mouseleave", handleMouseLeave, { passive: true });
+    return () => {
+      section.removeEventListener("mousemove", handleMouseMove);
+      section.removeEventListener("mouseleave", handleMouseLeave);
+    };
+  }, []);
 
   const handleStateSelect = (state: OrbState) => {
     if (transitioning) return;
@@ -24,13 +70,11 @@ export default function HeroSection() {
       setTransitioning(true);
       setTimeout(() => {
         setActiveState(null);
-        setHasInteracted(false);
         setTransitioning(false);
       }, 400);
       return;
     }
     setTransitioning(true);
-    setHasInteracted(true);
     setTimeout(() => {
       setActiveState(state);
       setTransitioning(false);
@@ -41,8 +85,15 @@ export default function HeroSection() {
     document.getElementById("problem")?.scrollIntoView({ behavior: "smooth" });
   };
 
+  // Halo visual values derived from cursorInfluence
+  const haloOpacity = 0.04 + cursorInfluence * 0.18;
+  const haloScale = 1 + cursorInfluence * 0.12;
+  // Warm color shift: resting = neutral gold, active = warm amber
+  const haloHue = Math.round(45 + cursorInfluence * 15); // 45° (gold) → 60° (warm amber)
+
   return (
     <section
+      ref={sectionRef}
       id="hero"
       style={{
         minHeight: "100vh",
@@ -56,7 +107,6 @@ export default function HeroSection() {
       }}
     >
       {/* ─── FULL-BLEED VIDEO BACKGROUND ────────────────────── */}
-      {/* The video is the hero. It fills the entire section. */}
       <div
         style={{
           position: "absolute",
@@ -68,7 +118,6 @@ export default function HeroSection() {
       >
         {/* Base video — always playing */}
         <video
-          ref={videoRef}
           autoPlay
           loop
           muted
@@ -104,13 +153,34 @@ export default function HeroSection() {
           />
         ))}
 
+        {/* ─── CURSOR-RESPONSE HALO OVERLAY ───────────────── */}
+        {/* A radial warm-amber bloom that expands and brightens
+            as the cursor approaches the orb center.
+            Transition: 400–600ms ease per spec. */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `radial-gradient(ellipse 60% 60% at 50% 50%,
+              hsla(${haloHue}, 85%, 60%, ${haloOpacity}) 0%,
+              hsla(${haloHue}, 70%, 45%, ${haloOpacity * 0.4}) 40%,
+              transparent 70%)`,
+            transform: `scale(${haloScale})`,
+            transformOrigin: "center center",
+            transition: "background 500ms cubic-bezier(0.23,1,0.32,1), transform 500ms cubic-bezier(0.23,1,0.32,1)",
+            zIndex: 1,
+            pointerEvents: "none",
+          }}
+        />
+
         {/* Radial vignette — pulls focus to center, darkens edges */}
         <div
           style={{
             position: "absolute",
             inset: 0,
             background: "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 30%, rgba(5,4,10,0.55) 70%, rgba(5,4,10,0.92) 100%)",
-            zIndex: 1,
+            zIndex: 2,
           }}
         />
 
@@ -123,7 +193,7 @@ export default function HeroSection() {
             right: 0,
             height: "30%",
             background: "linear-gradient(to bottom, transparent, rgba(5,4,10,0.98))",
-            zIndex: 2,
+            zIndex: 3,
           }}
         />
 
@@ -136,7 +206,7 @@ export default function HeroSection() {
             right: 0,
             height: "20%",
             background: "linear-gradient(to top, transparent, rgba(5,4,10,0.7))",
-            zIndex: 2,
+            zIndex: 3,
           }}
         />
       </div>
@@ -309,20 +379,19 @@ export default function HeroSection() {
           ))}
         </div>
 
-        {/* Primary CTA */}
-        <a
-          href="https://innerwake.live"
-          target="_blank"
-          rel="noopener noreferrer"
+        {/* Primary CTA — neutral, lets pricing section sell */}
+        <button
+          onClick={() => document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" })}
           className="btn-gold"
           style={{
             animation: "fadeUp 1.4s ease both",
             animationDelay: "1.1s",
-            display: "inline-block",
+            border: "none",
+            cursor: "pointer",
           }}
         >
-          BEGIN YOUR PRACTICE — $99 FOR LIFE
-        </a>
+          BEGIN YOUR PRACTICE
+        </button>
 
         <p
           className="font-label"
@@ -335,7 +404,7 @@ export default function HeroSection() {
             animationDelay: "1.3s",
           }}
         >
-          NO SUBSCRIPTIONS · NO STREAKS · NO NOISE
+          FREE TO START · FOUNDING RATES INSIDE
         </p>
       </div>
 

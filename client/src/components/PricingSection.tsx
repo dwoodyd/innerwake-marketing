@@ -92,7 +92,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
             whiteSpace: "nowrap",
           }}
         >
-          FOUNDING RATE · 100 SLOTS
+          FOUNDING RATE · 100 SLOTS TOTAL
         </div>
       )}
 
@@ -346,31 +346,64 @@ export default function PricingSection() {
           sub="once · founding members only"
           features={LIFETIME_EXTRAS}
           cta="LOCK IN $99 FOR LIFE"
-          ctaNote="One charge. Never billed again. 100 slots only."
+          ctaNote="One charge. Never billed again. Part of the 100 founding slots."
           founding
           visible={visible}
           delay={500}
         />
       </div>
 
-      {/* Annual note */}
+      {/* Pro Annual card */}
       <div
         style={{
           opacity: visible ? 1 : 0,
-          transition: "opacity 700ms 600ms ease",
+          transform: visible ? "translateY(0)" : "translateY(20px)",
+          transition: "opacity 700ms 600ms ease, transform 700ms 600ms ease",
           marginBottom: "3rem",
+          maxWidth: 560,
+          margin: "0 auto 3rem",
+          border: "1px solid rgba(240, 236, 224, 0.08)",
+          padding: "1.5rem 2rem",
+          display: "flex",
+          flexWrap: "wrap",
+          gap: "1rem",
+          alignItems: "center",
+          justifyContent: "space-between",
+          background: "rgba(13, 11, 20, 0.3)",
         }}
       >
-        <p
-          style={{
-            fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "0.9rem",
-            fontStyle: "italic",
-            color: "rgba(240, 236, 224, 0.35)",
-          }}
-        >
-          Pro Annual also available — $39/yr founding rate ($59/yr retail) · ≈ $3.25/mo
-        </p>
+        <div style={{ textAlign: "left" }}>
+          <p className="font-label" style={{ color: "rgba(212, 168, 67, 0.6)", marginBottom: "0.35rem" }}>PRO ANNUAL</p>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", fontWeight: 600, color: "#f0ece0", margin: 0 }}>
+            $39<span style={{ fontSize: "0.9rem", fontWeight: 300, color: "rgba(240,236,224,0.45)" }}>/yr founding</span>
+          </p>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.8rem", fontStyle: "italic", color: "rgba(240,236,224,0.3)", marginTop: "0.2rem" }}>
+            $59/yr retail after founding period · ≈ $3.25/mo
+          </p>
+        </div>
+        <div style={{ textAlign: "right" }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.8rem", fontStyle: "italic", color: "rgba(240,236,224,0.45)", marginBottom: "0.75rem" }}>
+            Best per-month value. Same Pro features, billed annually.
+          </p>
+          <a
+            href="https://innerwake.live"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              fontFamily: "'Cormorant Garamond', serif",
+              fontSize: "0.68rem",
+              letterSpacing: "0.15em",
+              color: "rgba(212, 168, 67, 0.8)",
+              border: "1px solid rgba(212, 168, 67, 0.3)",
+              padding: "0.45rem 1.1rem",
+              textDecoration: "none",
+              transition: "all 250ms ease",
+              display: "inline-block",
+            }}
+          >
+            RESERVE ANNUAL RATE
+          </a>
+        </div>
       </div>
 
       {/* Trust line */}

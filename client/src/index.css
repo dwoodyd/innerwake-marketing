@@ -547,3 +547,23 @@ html {
     letter-spacing: 0.2em;
   }
 }
+
+/* ============================================================
+   HIDE STAGING ARTIFACTS
+   The Manus platform builder badge is a staging artifact.
+   Hidden before publish so the brand experience is clean.
+   ============================================================ */
+[data-manus-badge],
+.manus-badge,
+iframe[src*="manus.computer"],
+div[class*="manus-branding"],
+div[class*="ManusWidget"],
+#manus-widget-root,
+/* The "Made with Manus" bottom-right widget */
+div[style*="manus"],
+a[href*="manus.im"][style*="fixed"],
+a[href*="manus.im"][style*="position: fixed"] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

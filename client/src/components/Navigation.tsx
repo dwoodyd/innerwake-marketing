@@ -86,6 +86,7 @@ export default function Navigation() {
             { label: "The Practice", id: "practice" },
             { label: "The Currents", id: "currents" },
             { label: "The Tools", id: "toolkit" },
+            { label: "Pricing", id: "pricing" },
           ].map((item) => (
             <button
               key={item.id}
@@ -115,7 +116,7 @@ export default function Navigation() {
             className="btn-gold"
             style={{ padding: "0.6rem 1.5rem", fontSize: "0.65rem" }}
           >
-            <span>Begin — $99</span>
+            <span>BEGIN</span>
           </button>
         </div>
 
@@ -198,7 +199,7 @@ export default function Navigation() {
             className="btn-gold"
             style={{ marginTop: "1rem" }}
           >
-            <span>Begin — $99 for life</span>
+            <span>Begin</span>
           </button>
         </div>
       )}
