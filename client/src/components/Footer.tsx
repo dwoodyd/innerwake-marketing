@@ -63,7 +63,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             style={{
               fontFamily: "'Inter', sans-serif",
-              fontSize: "0.65rem",
+              fontSize: "0.8rem",
               fontWeight: 300,
               letterSpacing: "0.15em",
               textTransform: "uppercase",
@@ -77,12 +77,12 @@ export default function Footer() {
             An app from Soul Engineer →
           </a>
 
-          <span style={{ color: "rgba(122, 112, 96, 0.3)", fontSize: "0.5rem" }}>◉</span>
+          <span style={{ color: "rgba(122, 112, 96, 0.3)", fontSize: "0.7rem" }}>◉</span>
 
           <p
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "0.8rem",
+              fontSize: "0.95rem",
               fontStyle: "italic",
               color: "rgba(122, 112, 96, 0.6)",
             }}
@@ -108,7 +108,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: "0.6rem",
+                fontSize: "0.75rem",
                 fontWeight: 300,
                 letterSpacing: "0.15em",
                 textTransform: "uppercase",

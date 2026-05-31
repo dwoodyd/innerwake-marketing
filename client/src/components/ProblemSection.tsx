@@ -132,7 +132,7 @@ export default function ProblemSection() {
               className="font-label"
               style={{
                 color: "rgba(122, 112, 96, 0.8)",
-                fontSize: "0.6rem",
+                fontSize: "0.75rem",
                 letterSpacing: "0.25em",
               }}
             >
@@ -142,7 +142,7 @@ export default function ProblemSection() {
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
                 fontStyle: "italic",
-                fontSize: "0.72rem",
+                fontSize: "0.875rem",
                 color: "rgba(212, 168, 67, 0.5)",
                 letterSpacing: "0.02em",
                 maxWidth: "90px",

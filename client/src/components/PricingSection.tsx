@@ -84,7 +84,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
             transform: "translateX(-50%)",
             background: "#d4a843",
             color: "#05040a",
-            fontSize: "0.55rem",
+            fontSize: "0.7rem",
             letterSpacing: "0.2em",
             fontFamily: "'Cormorant Garamond', serif",
             fontWeight: 600,
@@ -125,9 +125,9 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
       <p
         style={{
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "0.85rem",
-          fontStyle: "italic",
-          color: "rgba(240, 236, 224, 0.45)",
+            fontSize: "1rem",
+            fontStyle: "italic",
+            color: "rgba(240, 236, 224, 0.45)",
           marginBottom: retail ? "0.25rem" : "2rem",
         }}
       >
@@ -138,7 +138,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
         <p
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "0.75rem",
+            fontSize: "0.9rem",
             color: "rgba(240, 236, 224, 0.25)",
             textDecoration: "line-through",
             marginBottom: "2rem",
@@ -166,11 +166,11 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
               marginBottom: "0.75rem",
             }}
           >
-            <span style={{ color: "#d4a843", fontSize: "0.7rem", marginTop: "0.2rem", flexShrink: 0 }}>—</span>
+            <span style={{ color: "#d4a843", fontSize: "0.85rem", marginTop: "0.2rem", flexShrink: 0 }}>—</span>
             <p
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
-                fontSize: "0.9rem",
+                fontSize: "1.05rem",
                 fontStyle: "italic",
                 color: "rgba(240, 236, 224, 0.7)",
                 lineHeight: 1.5,
@@ -194,7 +194,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
           border: `1px solid ${highlight ? "rgba(212, 168, 67, 0.7)" : "rgba(240, 236, 224, 0.15)"}`,
           background: highlight ? "rgba(212, 168, 67, 0.12)" : "transparent",
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "0.72rem",
+          fontSize: "0.875rem",
           letterSpacing: "0.18em",
           color: highlight ? "rgba(212, 168, 67, 0.95)" : "rgba(240, 236, 224, 0.55)",
           textDecoration: "none",
@@ -218,7 +218,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
       <p
         style={{
           fontFamily: "'Cormorant Garamond', serif",
-          fontSize: "0.72rem",
+          fontSize: "0.875rem",
           fontStyle: "italic",
           color: "rgba(240, 236, 224, 0.25)",
           textAlign: "center",
@@ -377,12 +377,12 @@ export default function PricingSection() {
           <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "1.5rem", fontWeight: 600, color: "#f0ece0", margin: 0 }}>
             $39<span style={{ fontSize: "0.9rem", fontWeight: 300, color: "rgba(240,236,224,0.45)" }}>/yr founding</span>
           </p>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.8rem", fontStyle: "italic", color: "rgba(240,236,224,0.3)", marginTop: "0.2rem" }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.95rem", fontStyle: "italic", color: "rgba(240,236,224,0.3)", marginTop: "0.2rem" }}>
             $59/yr retail after founding period · ≈ $3.25/mo
           </p>
         </div>
         <div style={{ textAlign: "right" }}>
-          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.8rem", fontStyle: "italic", color: "rgba(240,236,224,0.45)", marginBottom: "0.75rem" }}>
+          <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.95rem", fontStyle: "italic", color: "rgba(240,236,224,0.45)", marginBottom: "0.75rem" }}>
             Best per-month value. Same Pro features, billed annually.
           </p>
           <a
@@ -391,7 +391,7 @@ export default function PricingSection() {
             rel="noopener noreferrer"
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "0.68rem",
+              fontSize: "0.825rem",
               letterSpacing: "0.15em",
               color: "rgba(212, 168, 67, 0.8)",
               border: "1px solid rgba(212, 168, 67, 0.3)",

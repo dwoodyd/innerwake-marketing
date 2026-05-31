@@ -107,7 +107,7 @@ export default function QuietPitchSection() {
         </a>
         <p
           className="font-label"
-          style={{ color: "rgba(122, 112, 96, 0.6)", fontSize: "0.6rem" }}
+          style={{ color: "rgba(122, 112, 96, 0.6)", fontSize: "0.75rem" }}
         >
           No subscriptions · No streaks · No noise
         </p>

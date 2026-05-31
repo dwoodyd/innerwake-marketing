@@ -269,7 +269,7 @@ export default function HeroSection() {
           style={{
             color: "rgba(212, 168, 67, 0.65)",
             letterSpacing: "0.25em",
-            fontSize: "0.62rem",
+            fontSize: "0.75rem",
             marginBottom: "3rem",
             animation: "fadeUp 1.2s ease both",
             animationDelay: "0.2s",
@@ -291,7 +291,7 @@ export default function HeroSection() {
             <p
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: "0.9rem",
+                fontSize: "1.05rem",
                 fontStyle: "italic",
                 color: "rgba(240, 236, 224, 0.65)",
                 letterSpacing: "0.08em",
@@ -306,7 +306,7 @@ export default function HeroSection() {
             <p
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: "0.9rem",
+                fontSize: "1.05rem",
                 fontStyle: "italic",
                 color: "rgba(240, 236, 224, 0.35)",
                 letterSpacing: "0.08em",
@@ -364,7 +364,7 @@ export default function HeroSection() {
             <p
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: "1rem",
+                fontSize: "1.1rem",
                 fontStyle: "italic",
                 color: "rgba(240, 236, 224, 0.6)",
                 letterSpacing: "0.04em",
@@ -396,9 +396,9 @@ export default function HeroSection() {
               onClick={() => handleStateSelect(state)}
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
-                fontSize: "0.78rem",
+                fontSize: "0.9rem",
                 letterSpacing: "0.12em",
-                padding: "0.35rem 0.9rem",
+                padding: "0.4rem 1rem",
                 border: `1px solid ${activeState?.id === state.id ? "rgba(212, 168, 67, 0.7)" : "rgba(240, 236, 224, 0.15)"}`,
                 borderRadius: "2px",
                 background: activeState?.id === state.id
@@ -436,7 +436,7 @@ export default function HeroSection() {
           style={{
             color: "rgba(240, 236, 224, 0.2)",
             letterSpacing: "0.2em",
-            fontSize: "0.58rem",
+            fontSize: "0.72rem",
             marginTop: "1.2rem",
             animation: "fadeUp 1.4s ease both",
             animationDelay: "1.3s",
@@ -459,7 +459,7 @@ export default function HeroSection() {
           border: "none",
           color: "rgba(240, 236, 224, 0.2)",
           fontFamily: "'Cormorant Garamond', Georgia, serif",
-          fontSize: "0.58rem",
+          fontSize: "0.72rem",
           letterSpacing: "0.3em",
           cursor: "pointer",
           display: "flex",

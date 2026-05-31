@@ -255,7 +255,7 @@ export default function AlignmentWheelSection() {
         <p
           style={{
             fontFamily: "'Cormorant Garamond', serif",
-            fontSize: "0.9rem",
+            fontSize: "1.05rem",
             color: "rgba(122, 112, 96, 0.7)",
             marginTop: "1rem",
             fontStyle: "italic",
@@ -347,7 +347,7 @@ export default function AlignmentWheelSection() {
                 <div style={{ marginBottom: "1.5rem" }}>
                   <p
                     className="font-label"
-                    style={{ color: "rgba(122, 112, 96, 0.6)", marginBottom: "0.75rem", fontSize: "0.55rem" }}
+                    style={{ color: "rgba(122, 112, 96, 0.6)", marginBottom: "0.75rem", fontSize: "0.72rem" }}
                   >
                     Where does this feel?
                   </p>
@@ -362,7 +362,7 @@ export default function AlignmentWheelSection() {
                           border: `1px solid ${currentScale === i ? PHASES[currentPhase].color : "rgba(122, 112, 96, 0.3)"}`,
                           color: currentScale === i ? "#05040a" : "rgba(122, 112, 96, 0.8)",
                           fontFamily: "'Inter', sans-serif",
-                          fontSize: "0.65rem",
+                          fontSize: "0.8rem",
                           letterSpacing: "0.1em",
                           cursor: "pointer",
                           transition: "all 200ms ease",

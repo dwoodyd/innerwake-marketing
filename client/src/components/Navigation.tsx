@@ -93,7 +93,7 @@ export default function Navigation() {
               onClick={() => scrollTo(item.id)}
               style={{
                 fontFamily: "'Inter', sans-serif",
-                fontSize: "0.7rem",
+                fontSize: "0.825rem",
                 fontWeight: 300,
                 letterSpacing: "0.2em",
                 textTransform: "uppercase",
@@ -114,7 +114,7 @@ export default function Navigation() {
           <button
             onClick={() => scrollTo("pricing")}
             className="btn-gold"
-            style={{ padding: "0.6rem 1.5rem", fontSize: "0.65rem" }}
+            style={{ padding: "0.6rem 1.5rem", fontSize: "0.8rem" }}
           >
             <span>BEGIN</span>
           </button>

@@ -41,7 +41,7 @@ export default function FloatingCTA() {
         className="btn-gold"
         style={{
           boxShadow: "0 8px 40px rgba(212, 168, 67, 0.25)",
-          fontSize: "0.65rem",
+          fontSize: "0.8rem",
           padding: "0.75rem 1.5rem",
           display: "flex",
           alignItems: "center",

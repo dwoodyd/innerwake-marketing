@@ -350,7 +350,7 @@ export default function FiveCurrentsSection() {
                   padding: "0.2rem 0.65rem",
                   borderRadius: "2px",
                   fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.52rem",
+                  fontSize: "0.68rem",
                   letterSpacing: "0.18em",
                   textTransform: "uppercase",
                   color: "rgba(240, 236, 224, 0.3)",
@@ -368,7 +368,7 @@ export default function FiveCurrentsSection() {
                 bottom: "1.5rem",
                 right: "1.5rem",
                 color: "rgba(122, 112, 96, 0.4)",
-                fontSize: "0.55rem",
+                fontSize: "0.7rem",
               }}
             >
               {String(i + 1).padStart(2, "0")} / {String(CURRENTS.length).padStart(2, "0")}

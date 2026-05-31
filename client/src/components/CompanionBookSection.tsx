@@ -103,7 +103,7 @@ export default function CompanionBookSection() {
           <p
             style={{
               fontFamily: "'Cormorant Garamond', serif",
-              fontSize: "0.85rem",
+              fontSize: "1rem",
               fontStyle: "italic",
               color: "rgba(122, 112, 96, 0.7)",
               letterSpacing: "0.08em",
