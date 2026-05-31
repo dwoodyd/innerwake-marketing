@@ -40,19 +40,18 @@ export default function ProblemSection() {
       ref={sectionRef}
       id="problem"
       style={{
-        minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
         textAlign: "center",
       }}
     >
       {/* Hairline divider */}
-      <div className="hairline" style={{ marginBottom: "4rem" }} />
+      <div className="hairline" style={{ marginBottom: "3rem" }} />
 
       {/* Poetry block */}
       <div
@@ -182,7 +181,7 @@ export default function ProblemSection() {
         </p>
       </div>
 
-      <div className="hairline" style={{ marginTop: "4rem" }} />
+      <div className="hairline" style={{ marginTop: "3rem" }} />
     </section>
   );
 }

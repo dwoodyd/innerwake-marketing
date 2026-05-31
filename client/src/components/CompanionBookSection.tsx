@@ -28,13 +28,13 @@ export default function CompanionBookSection() {
       style={{
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
       }}
     >
-      <div className="hairline" style={{ marginBottom: "4rem" }} />
+      <div className="hairline" style={{ marginBottom: "3rem" }} />
 
       <div
         style={{
@@ -155,7 +155,7 @@ export default function CompanionBookSection() {
         </div>
       </div>
 
-      <div className="hairline" style={{ marginTop: "4rem" }} />
+      <div className="hairline" style={{ marginTop: "3rem" }} />
     </section>
   );
 }

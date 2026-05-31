@@ -199,17 +199,16 @@ export default function AlignmentWheelSection() {
       ref={sectionRef}
       id="practice"
       style={{
-        minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
       }}
     >
-      <div className="hairline" style={{ marginBottom: "4rem" }} />
+      <div className="hairline" style={{ marginBottom: "3rem" }} />
 
       {/* Header */}
       <div

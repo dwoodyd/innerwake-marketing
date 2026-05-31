@@ -79,14 +79,14 @@ export default function ToolkitSection() {
       style={{
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
       }}
     >
       {/* Header */}
       <div
         style={{
           textAlign: "center",
-          marginBottom: "4rem",
+          marginBottom: "2.5rem",
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(24px)",
           transition: "opacity 800ms ease, transform 800ms ease",

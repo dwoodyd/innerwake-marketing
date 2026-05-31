@@ -205,7 +205,7 @@ export default function FiveCurrentsSection() {
       style={{
         position: "relative",
         zIndex: 1,
-        padding: "6rem 0 4rem",
+        padding: "4rem 0 3rem",
         overflow: "hidden",
       }}
     >

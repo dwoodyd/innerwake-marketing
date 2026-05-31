@@ -39,18 +39,17 @@ export default function QuietPitchSection() {
       ref={sectionRef}
       id="close"
       style={{
-        minHeight: "70vh",
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
         textAlign: "center",
       }}
     >
-      <div className="hairline" style={{ marginBottom: "4rem" }} />
+      <div className="hairline" style={{ marginBottom: "3rem" }} />
 
       <div style={{ maxWidth: 520 }}>
         {lines.map((line, i) => {

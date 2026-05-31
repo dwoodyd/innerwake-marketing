@@ -253,7 +253,7 @@ export default function PricingSection() {
       style={{
         position: "relative",
         zIndex: 1,
-        padding: "8rem 2rem",
+        padding: "5rem 2rem",
         textAlign: "center",
       }}
     >
@@ -294,10 +294,10 @@ export default function PricingSection() {
           fontStyle: "italic",
           color: "rgba(240, 236, 224, 0.5)",
           maxWidth: 560,
-          margin: "0 auto 4rem",
-          lineHeight: 1.7,
-          opacity: visible ? 1 : 0,
-          transition: "opacity 700ms 200ms ease",
+        margin: "0 auto 3rem",
+        lineHeight: 1.7,
+        opacity: visible ? 1 : 0,
+        transition: "opacity 700ms 200ms ease",
         }}
       >
         90 days of full Pro access — no card required. After your founder window,
