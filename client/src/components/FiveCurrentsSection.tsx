@@ -9,7 +9,6 @@ interface Current {
   emoji: string;
   sigil: string;
   name: string;
-  comingSoon?: boolean;
   tagline: string;
   description: string;
   color: string;
@@ -33,10 +32,9 @@ const CURRENTS: Current[] = [
     emoji: "🌱",
     sigil: "✦",
     name: "Self",
-    comingSoon: true,
     tagline: "Know yourself. Trust yourself. Become yourself.",
     description:
-      "The self-current is the one that runs beneath everything. When it's blocked, nothing else flows. When it's open, the rest follows.",
+      "The story you carry about who you are, and the practice of meeting it gently.",
     color: "#7a9e7e",
     animation: "pulse",
     bg: "radial-gradient(ellipse at 50% 60%, rgba(122, 158, 126, 0.08) 0%, transparent 70%)",
@@ -45,10 +43,9 @@ const CURRENTS: Current[] = [
     emoji: "⚡",
     sigil: "◉",
     name: "Energy",
-    comingSoon: true,
     tagline: "Restore. Sustain. Ignite.",
     description:
-      "Energy isn't just physical. It's the felt sense of aliveness — or its absence. The Energy current tracks what drains you and what restores you.",
+      "What's draining you, what's filling you, and how to feel the difference.",
     color: "#e8883a",
     animation: "flame",
     bg: "radial-gradient(ellipse at 50% 60%, rgba(232, 136, 58, 0.1) 0%, transparent 70%)",
@@ -57,10 +54,9 @@ const CURRENTS: Current[] = [
     emoji: "🤝",
     sigil: "◎",
     name: "Relationship",
-    comingSoon: true,
     tagline: "Connect. Repair. Deepen.",
     description:
-      "Every relationship has a current. Inner Wake helps you feel where yours is — tight, flowing, blocked, or opening — and find language for what's underneath.",
+      "The patterns you bring to other people, and the room to choose differently.",
     color: "#9b7eb8",
     animation: "wave",
     bg: "radial-gradient(ellipse at 50% 60%, rgba(155, 126, 184, 0.08) 0%, transparent 70%)",
@@ -69,10 +65,9 @@ const CURRENTS: Current[] = [
     emoji: "🌿",
     sigil: "○",
     name: "Health",
-    comingSoon: true,
     tagline: "Listen. Restore. Honor.",
     description:
-      "The body has its own current. Health isn't a destination — it's a practice of listening to what's asking to be felt, and responding with care.",
+      "How your body is asking to be cared for, beneath the noise of what you're supposed to do.",
     color: "#6b9e8a",
     animation: "breathe",
     bg: "radial-gradient(ellipse at 50% 60%, rgba(107, 158, 138, 0.08) 0%, transparent 70%)",
@@ -341,26 +336,7 @@ export default function FiveCurrentsSection() {
               {current.description}
             </p>
 
-            {/* Coming Soon badge */}
-            {current.comingSoon && (
-              <div
-                style={{
-                  position: "absolute",
-                  top: "1.5rem",
-                  right: "1.5rem",
-                  border: "1px solid rgba(240, 236, 224, 0.15)",
-                  padding: "0.2rem 0.65rem",
-                  borderRadius: "2px",
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: "0.68rem",
-                  letterSpacing: "0.18em",
-                  textTransform: "uppercase",
-                  color: "rgba(240, 236, 224, 0.3)",
-                }}
-              >
-                Coming Soon
-              </div>
-            )}
+
 
             {/* Panel number */}
             <p
