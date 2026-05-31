@@ -153,22 +153,6 @@ export default function HeroSection() {
             <source src={ORB_VIDEOS.hero} type="video/mp4" />
           </video>
 
-          {/* Master mark — always subtly present as base */}
-          <img
-            src={MASTER_MARK}
-            alt=""
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: "-10%",
-              width: "120%",
-              height: "120%",
-              objectFit: "cover",
-              opacity: currentState ? 0 : 0.06,
-              transition: "opacity 600ms ease",
-            }}
-          />
-
           {/* State-specific PNG — cross-fades in on selection */}
           {ORB_STATES.map((state) => (
             <img

@@ -1,10 +1,10 @@
 /* ============================================================
    INNER WAKE — PhilosophySection
-   Void Luminism: Full-screen. The orb breathes beneath the text.
-   Emotional anchor of the entire site.
+   Void Luminism: Full-screen. A real moving orb video breathes
+   beneath the text. Emotional anchor of the entire site.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
-import BreathingOrb from "./BreathingOrb";
+import { ORB_VIDEOS } from "@/lib/states";
 
 const LINES = [
   "You are not broken.",
@@ -52,38 +52,57 @@ export default function PhilosophySection() {
         overflow: "hidden",
       }}
     >
-      {/* Background orb — large, dim, centered */}
+      {/* Moving orb video — clipped to circle, dim behind text */}
       <div
         style={{
           position: "absolute",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          opacity: 0.25,
+          width: "clamp(320px, 55vw, 600px)",
+          height: "clamp(320px, 55vw, 600px)",
+          borderRadius: "50%",
+          overflow: "hidden",
+          opacity: 0.22,
           pointerEvents: "none",
           zIndex: 0,
         }}
+        aria-hidden="true"
       >
-        <BreathingOrb size={500} interactive={false} />
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          style={{
+            position: "absolute",
+            inset: "-10%",
+            width: "120%",
+            height: "120%",
+            objectFit: "cover",
+          }}
+        >
+          {/* Use the breathe video — slow, meditative */}
+          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
+          <source src={ORB_VIDEOS.hero} type="video/mp4" />
+        </video>
       </div>
 
-      {/* Sacred geometry background */}
+      {/* Ambient radial glow behind the orb */}
       <div
         style={{
           position: "absolute",
           top: "50%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: "min(600px, 80vw)",
-          height: "min(600px, 80vw)",
-          backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663270045694/m6ucoStMfK5yAUfDvgGRW7/innerwake-sacred-geometry-CfGsj4QwkE2x2Y26sBtfXm.webp)`,
-          backgroundSize: "contain",
-          backgroundRepeat: "no-repeat",
-          backgroundPosition: "center",
-          opacity: 0.04,
+          width: "700px",
+          height: "700px",
+          borderRadius: "50%",
+          background: "radial-gradient(circle, rgba(212, 168, 67, 0.06) 0%, transparent 70%)",
           pointerEvents: "none",
           zIndex: 0,
         }}
+        aria-hidden="true"
       />
 
       {/* Text content */}

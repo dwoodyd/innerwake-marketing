@@ -47,24 +47,24 @@ export default function CompanionBookSection() {
           justifyContent: "center",
         }}
       >
-        {/* Book emblem */}
+        {/* Real book cover */}
         <div
           style={{
             flexShrink: 0,
             opacity: visible ? 1 : 0,
-            transform: visible ? "scale(1)" : "scale(0.9)",
+            transform: visible ? "translateY(0) rotate(-2deg)" : "translateY(24px) rotate(-2deg)",
             transition: "opacity 800ms ease, transform 800ms ease",
           }}
         >
-          <div
+          <img
+            src="/manus-storage/before-the-words-cover_361eca22.webp"
+            alt="Before the Words by DeWayne Woods"
             style={{
-              width: "clamp(140px, 20vw, 200px)",
-              height: "clamp(140px, 20vw, 200px)",
-              backgroundImage: `url(https://d2xsxph8kpxj0f.cloudfront.net/310519663270045694/m6ucoStMfK5yAUfDvgGRW7/innerwake-book-emblem-6Yvbi2q8C53Z7G3nurhxcF.webp)`,
-              backgroundSize: "contain",
-              backgroundRepeat: "no-repeat",
-              backgroundPosition: "center",
-              filter: "drop-shadow(0 0 30px rgba(212, 168, 67, 0.2))",
+              width: "clamp(150px, 18vw, 220px)",
+              height: "auto",
+              borderRadius: "4px",
+              boxShadow: "0 24px 60px rgba(0,0,0,0.7), 0 0 40px rgba(212, 168, 67, 0.15)",
+              display: "block",
             }}
           />
         </div>
