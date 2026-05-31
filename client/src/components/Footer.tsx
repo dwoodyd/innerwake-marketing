@@ -58,7 +58,7 @@ export default function Footer() {
           }}
         >
           <a
-            href="https://soulengineer.online"
+            href="https://www.soulengineer.online/books"
             target="_blank"
             rel="noopener noreferrer"
             style={{

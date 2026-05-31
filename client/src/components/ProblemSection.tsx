@@ -1,13 +1,13 @@
 /* ============================================================
    INNER WAKE — ProblemSection
    Void Luminism: The problem felt, not stated.
-   Five energy state sigils animate in sequence.
+   Five energy state orb images animate in sequence.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { ORB_STATES } from "@/lib/states";
 
 const STATES = ORB_STATES.map((s, i) => ({
-  sigil: s.sigil,
+  orbImage: s.orbImage,
   label: s.label,
   tagline: s.tagline,
   delay: i * 200,
@@ -92,20 +92,20 @@ export default function ProblemSection() {
         ))}
       </div>
 
-      {/* Five state sigils */}
+      {/* Five state orb images with labels and one-liners */}
       <div
         style={{
           display: "flex",
           gap: "clamp(1.5rem, 4vw, 3rem)",
           margin: "4rem 0",
-          alignItems: "center",
+          alignItems: "flex-start",
           flexWrap: "wrap",
           justifyContent: "center",
         }}
       >
         {STATES.map((state, i) => (
           <div
-            key={state.sigil}
+            key={state.label}
             style={{
               display: "flex",
               flexDirection: "column",
@@ -116,17 +116,18 @@ export default function ProblemSection() {
               transition: `opacity 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1), transform 600ms ${state.delay}ms cubic-bezier(0.23, 1, 0.32, 1)`,
             }}
           >
-            <span
+            {/* Living Orb image for this state */}
+            <img
+              src={state.orbImage}
+              alt={state.label}
               style={{
-                fontSize: "clamp(1.8rem, 4vw, 2.5rem)",
-                color: "#d4a843",
-                textShadow: "0 0 20px rgba(212, 168, 67, 0.5)",
-                display: "block",
-                lineHeight: 1,
+                width: "clamp(64px, 10vw, 88px)",
+                height: "clamp(64px, 10vw, 88px)",
+                objectFit: "contain",
+                mixBlendMode: "screen",
+                filter: "drop-shadow(0 0 14px rgba(212, 168, 67, 0.35))",
               }}
-            >
-              {state.sigil}
-            </span>
+            />
             <span
               className="font-label"
               style={{
@@ -144,7 +145,7 @@ export default function ProblemSection() {
                 fontSize: "0.72rem",
                 color: "rgba(212, 168, 67, 0.5)",
                 letterSpacing: "0.02em",
-                maxWidth: "80px",
+                maxWidth: "90px",
                 textAlign: "center",
                 lineHeight: 1.4,
               }}

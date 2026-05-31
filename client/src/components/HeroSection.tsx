@@ -391,14 +391,14 @@ export default function HeroSection() {
           }}
         >
           {ORB_STATES.map((state) => (
-            <button
+              <button
               key={state.id}
               onClick={() => handleStateSelect(state)}
               style={{
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
                 fontSize: "0.78rem",
                 letterSpacing: "0.12em",
-                padding: "0.35rem 0.9rem 0.35rem 0.45rem",
+                padding: "0.35rem 0.9rem",
                 border: `1px solid ${activeState?.id === state.id ? "rgba(212, 168, 67, 0.7)" : "rgba(240, 236, 224, 0.15)"}`,
                 borderRadius: "2px",
                 background: activeState?.id === state.id
@@ -410,27 +410,8 @@ export default function HeroSection() {
                 cursor: "pointer",
                 transition: "all 300ms ease",
                 backdropFilter: "blur(8px)",
-                display: "flex",
-                alignItems: "center",
-                gap: "0.4rem",
               }}
             >
-              {/* Orb image — each state has its own distinct orb */}
-              <img
-                src={state.orbImage}
-                alt=""
-                aria-hidden="true"
-                style={{
-                  width: "22px",
-                  height: "22px",
-                  objectFit: "contain",
-                  flexShrink: 0,
-                  opacity: activeState?.id === state.id ? 1 : 0.65,
-                  transition: "opacity 300ms ease",
-                  // mix-blend-mode screen removes the transparent checkerboard bg
-                  mixBlendMode: "screen",
-                }}
-              />
               {state.label}
             </button>
           ))}
