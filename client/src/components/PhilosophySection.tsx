@@ -5,7 +5,7 @@
    No circle crop. No contained element.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
-import { ORB_VIDEOS } from "@/lib/states";
+import { ORB_VIDEOS, ORB_POSTER } from "@/lib/states";
 
 const LINES = [
   "No one figures this out once",
@@ -21,6 +21,18 @@ const LINES = [
 export default function PhilosophySection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const [isReducedMotion, setIsReducedMotion] = useState(
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = (e: MediaQueryListEvent) => setIsReducedMotion(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -61,26 +73,49 @@ export default function PhilosophySection() {
         }}
         aria-hidden="true"
       >
-        {/* The orb video fills the entire section */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center center",
-            opacity: visible ? 0.45 : 0,
-            transition: "opacity 2000ms ease",
-          }}
-        >
-          <source src={ORB_VIDEOS.hero} type="video/mp4" />
-          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
-        </video>
+        {/* The orb fills the entire section.
+            Reduced-motion: swap video for static poster per WCAG.
+            poster= ensures instant visibility before video loads.
+            playsinline: required for iOS Safari autoplay. */}
+        {isReducedMotion ? (
+          <img
+            src={ORB_POSTER}
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+              opacity: visible ? 0.45 : 0,
+              transition: "opacity 2000ms ease",
+            }}
+          />
+        ) : (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={ORB_POSTER}
+            preload="metadata"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+              opacity: visible ? 0.45 : 0,
+              transition: "opacity 2000ms ease",
+            }}
+          >
+            <source src={ORB_VIDEOS.hero} type="video/mp4" />
+            <source src={ORB_VIDEOS.breathe} type="video/mp4" />
+          </video>
+        )}
 
         {/* Radial vignette — darkens edges, focuses center */}
         <div

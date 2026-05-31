@@ -16,7 +16,7 @@
    Voice doctrine: state descriptions are used verbatim. Never soften.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
-import { ORB_STATES, ORB_VIDEOS, MASTER_MARK, type OrbState } from "@/lib/states";
+import { ORB_STATES, ORB_VIDEOS, MASTER_MARK, ORB_POSTER, type OrbState } from "@/lib/states";
 
 export default function HeroSection() {
   const [activeState, setActiveState] = useState<OrbState | null>(null);
@@ -29,6 +29,19 @@ export default function HeroSection() {
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false
   );
+  // Track reduced-motion reactively (user may change OS setting mid-session)
+  const [isReducedMotion, setIsReducedMotion] = useState(
+    typeof window !== "undefined"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const handler = (e: MediaQueryListEvent) => setIsReducedMotion(e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
 
   // Cursor-response interaction
   useEffect(() => {
@@ -116,25 +129,50 @@ export default function HeroSection() {
         }}
         aria-hidden="true"
       >
-        {/* Base video — always playing */}
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          style={{
-            position: "absolute",
-            inset: 0,
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            objectPosition: "center center",
-            opacity: activeState ? 0 : 1,
-            transition: "opacity 600ms ease",
-          }}
-        >
-          <source src={ORB_VIDEOS.breathe} type="video/mp4" />
-        </video>
+        {/* Base orb — video when motion is OK, static poster when reduced-motion is set.
+            WCAG: prefers-reduced-motion: reduce → swap video for still image.
+            poster= ensures the orb is visible instantly before video loads.
+            playsinline prevents iOS Safari from showing a video player UI.
+            loading="lazy" defers network cost until hero is in view. */}
+        {isReducedMotion ? (
+          // Static poster frame — orb at peak-breath state, no animation
+          <img
+            src={ORB_POSTER}
+            alt=""
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+              opacity: activeState ? 0 : 1,
+              transition: "opacity 600ms ease",
+            }}
+          />
+        ) : (
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            poster={ORB_POSTER}
+            preload="metadata"
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center center",
+              opacity: activeState ? 0 : 1,
+              transition: "opacity 600ms ease",
+            }}
+          >
+            <source src={ORB_VIDEOS.breathe} type="video/mp4" />
+          </video>
+        )}
 
         {/* State-specific PNG backgrounds — cross-fade in on selection */}
         {ORB_STATES.map((state) => (
