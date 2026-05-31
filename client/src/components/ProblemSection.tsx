@@ -78,13 +78,14 @@ export default function ProblemSection() {
               fontSize: "clamp(1.1rem, 2.5vw, 1.4rem)",
               fontWeight: line === "" ? 400 : 400,
               fontStyle: "italic",
-              color: line === "" ? "transparent" : "rgba(240, 236, 224, 0.85)",
+              color: line === "" ? "transparent" : "rgba(240, 236, 224, 0.95)",
               lineHeight: line === "" ? "0.8" : "1.8",
               marginBottom: line === "" ? "1.2rem" : "0",
               letterSpacing: "0.02em",
               opacity: visible ? 1 : 0,
               transform: visible ? "translateY(0)" : "translateY(16px)",
               transition: `opacity 800ms ${i * 100}ms ease, transform 800ms ${i * 100}ms ease`,
+              textShadow: "0 1px 20px rgba(5,4,10,0.8)",
             }}
           >
             {line || "\u00A0"}
@@ -131,7 +132,7 @@ export default function ProblemSection() {
             <span
               className="font-label"
               style={{
-                color: "rgba(122, 112, 96, 0.8)",
+                color: "rgba(200, 185, 155, 0.9)",
                 fontSize: "0.75rem",
                 letterSpacing: "0.25em",
               }}
@@ -143,7 +144,7 @@ export default function ProblemSection() {
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
                 fontStyle: "italic",
                 fontSize: "0.875rem",
-                color: "rgba(212, 168, 67, 0.5)",
+                color: "rgba(212, 168, 67, 0.8)",
                 letterSpacing: "0.02em",
                 maxWidth: "90px",
                 textAlign: "center",

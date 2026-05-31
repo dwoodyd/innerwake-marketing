@@ -224,7 +224,7 @@ export default function FiveCurrentsSection() {
           transition: "opacity 800ms ease, transform 800ms ease",
         }}
       >
-        <p className="font-label" style={{ color: "rgba(212, 168, 67, 0.6)", marginBottom: "1rem" }}>
+        <p className="font-label" style={{ color: "rgba(212, 168, 67, 0.85)", marginBottom: "1rem", textShadow: "0 1px 12px rgba(5,4,10,0.9)" }}>
           The Five Currents
         </p>
         <h2
@@ -236,6 +236,7 @@ export default function FiveCurrentsSection() {
             color: "#f0ece0",
             letterSpacing: "0.03em",
             lineHeight: 1.2,
+            textShadow: "0 2px 30px rgba(5,4,10,0.9)",
           }}
         >
           Every area of life has a current.
@@ -305,6 +306,7 @@ export default function FiveCurrentsSection() {
                 letterSpacing: "0.04em",
                 marginBottom: "0.75rem",
                 textAlign: "center",
+                textShadow: "0 2px 20px rgba(5,4,10,0.8)",
               }}
             >
               {current.name}
@@ -330,7 +332,7 @@ export default function FiveCurrentsSection() {
               style={{
                 fontFamily: "'Cormorant Garamond', serif",
                 fontSize: "1rem",
-                color: "rgba(240, 236, 224, 0.65)",
+                color: "rgba(240, 236, 224, 0.85)",
                 lineHeight: 1.8,
                 textAlign: "center",
                 maxWidth: 320,

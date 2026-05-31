@@ -222,6 +222,19 @@ export default function HeroSection() {
           }}
         />
 
+        {/* Text-area scrim — a soft dark ellipse centered on the text stack
+            so the wordmark always reads against a controlled dark field */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: "radial-gradient(ellipse 55% 45% at 50% 52%, rgba(5,4,10,0.55) 0%, transparent 100%)",
+            zIndex: 3,
+            pointerEvents: "none",
+          }}
+        />
+
         {/* Bottom fade — blends into the next section */}
         <div
           style={{
@@ -267,12 +280,13 @@ export default function HeroSection() {
         <p
           className="font-label"
           style={{
-            color: "rgba(212, 168, 67, 0.65)",
+            color: "rgba(212, 168, 67, 0.85)",
             letterSpacing: "0.25em",
             fontSize: "0.75rem",
             marginBottom: "3rem",
             animation: "fadeUp 1.2s ease both",
             animationDelay: "0.2s",
+            textShadow: "0 1px 20px rgba(5,4,10,0.9)",
           }}
         >
           SOMETHING IS ASKING TO BE FELT.
@@ -308,8 +322,9 @@ export default function HeroSection() {
                 fontFamily: "'Cormorant Garamond', Georgia, serif",
                 fontSize: "1.05rem",
                 fontStyle: "italic",
-                color: "rgba(240, 236, 224, 0.35)",
+                color: "rgba(240, 236, 224, 0.65)",
                 letterSpacing: "0.08em",
+                textShadow: "0 1px 16px rgba(5,4,10,0.9)",
               }}
             >
               How does your current feel?
@@ -329,6 +344,7 @@ export default function HeroSection() {
             margin: 0,
             animation: "fadeUp 1.4s ease both",
             animationDelay: "0.5s",
+            textShadow: "0 2px 40px rgba(5,4,10,0.95), 0 0 80px rgba(5,4,10,0.7)",
           }}
         >
           Inner Wake.
@@ -340,12 +356,13 @@ export default function HeroSection() {
             fontSize: "clamp(1rem, 2.5vw, 1.4rem)",
             fontStyle: "italic",
             fontWeight: 300,
-            color: "rgba(240, 236, 224, 0.5)",
+            color: "rgba(240, 236, 224, 0.8)",
             letterSpacing: "0.06em",
             marginTop: "0.75rem",
             marginBottom: "2.5rem",
             animation: "fadeUp 1.4s ease both",
             animationDelay: "0.7s",
+            textShadow: "0 1px 24px rgba(5,4,10,0.95)",
           }}
         >
           Wake the inner current.
@@ -434,12 +451,13 @@ export default function HeroSection() {
         <p
           className="font-label"
           style={{
-            color: "rgba(240, 236, 224, 0.2)",
+            color: "rgba(240, 236, 224, 0.45)",
             letterSpacing: "0.2em",
             fontSize: "0.72rem",
             marginTop: "1.2rem",
             animation: "fadeUp 1.4s ease both",
             animationDelay: "1.3s",
+            textShadow: "0 1px 12px rgba(5,4,10,0.9)",
           }}
         >
           FREE TO START · FOUNDING RATES INSIDE

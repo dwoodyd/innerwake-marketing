@@ -119,12 +119,12 @@ export default function PhilosophySection() {
           </video>
         )}
 
-        {/* Radial vignette — darkens edges, focuses center */}
+        {/* Radial vignette — darkens edges AND adds a soft center scrim so text is always readable */}
         <div
           style={{
             position: "absolute",
             inset: 0,
-            background: "radial-gradient(ellipse 65% 65% at 50% 50%, transparent 20%, rgba(5,4,10,0.6) 65%, rgba(5,4,10,0.95) 100%)",
+            background: "radial-gradient(ellipse 65% 65% at 50% 50%, rgba(5,4,10,0.42) 0%, rgba(5,4,10,0.2) 35%, rgba(5,4,10,0.65) 70%, rgba(5,4,10,0.97) 100%)",
             zIndex: 1,
           }}
         />
@@ -161,6 +161,7 @@ export default function PhilosophySection() {
           zIndex: 10,
           maxWidth: 640,
           padding: "8rem 2rem",
+          background: "radial-gradient(ellipse 90% 80% at 50% 50%, rgba(5,4,10,0.55) 0%, transparent 100%)",
         }}
       >
         {LINES.map((line, i) => {
@@ -181,13 +182,13 @@ export default function PhilosophySection() {
                   : "clamp(1.1rem, 3vw, 1.6rem)",
                 fontWeight: isStrong ? 600 : 300,
                 fontStyle: isStrong ? "normal" : "italic",
-                color: isStrong ? "#f0ece0" : "rgba(240, 236, 224, 0.75)",
+                color: isStrong ? "#f0ece0" : "rgba(240, 236, 224, 0.92)",
                 letterSpacing: isStrong ? "0.04em" : "0.02em",
                 lineHeight: 1.4,
                 opacity: visible ? 1 : 0,
                 transform: visible ? "translateY(0)" : "translateY(20px)",
                 transition: `opacity 900ms ${delay}ms cubic-bezier(0.23, 1, 0.32, 1), transform 900ms ${delay}ms cubic-bezier(0.23, 1, 0.32, 1)`,
-                textShadow: isStrong ? "0 2px 40px rgba(5,4,10,0.8)" : "0 1px 20px rgba(5,4,10,0.6)",
+                textShadow: isStrong ? "0 2px 40px rgba(5,4,10,0.98), 0 0 60px rgba(5,4,10,0.8)" : "0 1px 28px rgba(5,4,10,0.98), 0 0 40px rgba(5,4,10,0.9)",
               }}
             >
               {line}
