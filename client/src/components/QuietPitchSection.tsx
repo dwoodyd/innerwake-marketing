@@ -4,8 +4,10 @@
    "Most apps want your attention. Inner Wake wants your attention back."
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
+import { useWaitlist } from "@/contexts/WaitlistContext";
 
 export default function QuietPitchSection() {
+  const { openWaitlist } = useWaitlist();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -95,15 +97,13 @@ export default function QuietPitchSection() {
           gap: "1rem",
         }}
       >
-        <a
-          href="https://innerwake.live"
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          onClick={openWaitlist}
           className="btn-gold"
-          style={{ textDecoration: "none" }}
+          style={{ border: "none", cursor: "pointer" }}
         >
-          <span>Begin your practice — $99 for life</span>
-        </a>
+          Begin your practice — $99 for life
+        </button>
         <p
           className="font-label"
           style={{ color: "rgba(122, 112, 96, 0.6)", fontSize: "0.75rem" }}

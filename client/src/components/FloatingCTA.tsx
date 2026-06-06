@@ -5,8 +5,10 @@
    ============================================================ */
 import { useEffect, useState } from "react";
 import { MASTER_MARK } from "@/lib/states";
+import { useWaitlist } from "@/contexts/WaitlistContext";
 
 export default function FloatingCTA() {
+  const { openWaitlist } = useWaitlist();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -20,7 +22,7 @@ export default function FloatingCTA() {
 
   const scrollToPricing = (e: React.MouseEvent) => {
     e.preventDefault();
-    document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth" });
+    openWaitlist();
   };
 
   return (
@@ -49,7 +51,7 @@ export default function FloatingCTA() {
           border: "none",
           cursor: "pointer",
         }}
-        aria-label="View pricing"
+        aria-label="Join the waitlist"
       >
         <img src={MASTER_MARK} alt="" aria-hidden="true" style={{ width: 18, height: 18, objectFit: "contain" }} />
         <span>BEGIN</span>

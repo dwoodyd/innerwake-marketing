@@ -23,7 +23,7 @@ const CURRENTS: Current[] = [
     name: "Money",
     tagline: "Receive freely. Release resistance. Build flow.",
     description:
-      "Your relationship with money is a current — not a fixed state. Inner Wake helps you name where you are, see what's blocking flow, and find the next believable thought.",
+      "Where the money pressure lives, and what the body does about it.",
     color: "#c9933a",
     animation: "ripple",
     bg: "radial-gradient(ellipse at 50% 60%, rgba(201, 147, 58, 0.08) 0%, transparent 70%)",
