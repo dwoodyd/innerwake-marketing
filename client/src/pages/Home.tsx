@@ -16,6 +16,7 @@ import PhilosophySection from "@/components/PhilosophySection";
 import PricingSection from "@/components/PricingSection";
 import ProblemSection from "@/components/ProblemSection";
 import QuietPitchSection from "@/components/QuietPitchSection";
+import DailyPracticeSection from "@/components/DailyPracticeSection";
 import ToolkitSection from "@/components/ToolkitSection";
 
 function ScrollProgress() {
@@ -122,16 +123,19 @@ export default function Home() {
         {/* Section 5: Toolkit */}
         <ToolkitSection />
 
-        {/* Section 6: Philosophy */}
+        {/* Section 6: Daily Practice */}
+        <DailyPracticeSection />
+
+        {/* Section 7: Philosophy */}
         <PhilosophySection />
 
-        {/* Section 7: Companion Book */}
+        {/* Section 8: Companion Book */}
         <CompanionBookSection />
 
-        {/* Section 8: Pricing */}
+        {/* Section 9: Pricing */}
         <PricingSection />
 
-        {/* Section 9: Quiet Pitch */}
+        {/* Section 10: Quiet Pitch */}
         <QuietPitchSection />
       </main>
 

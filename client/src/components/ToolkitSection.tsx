@@ -18,9 +18,9 @@ const TOOLS = [
     delay: 80,
   },
   {
-    sigil: "◉",
-    name: "Breathwork",
-    line: "Five guided breath patterns.",
+    sigil: "◬",
+    name: "Contrast Reset",
+    line: "Interrupt the spiral. Return to ground.",
     delay: 160,
   },
   {
@@ -31,14 +31,14 @@ const TOOLS = [
   },
   {
     sigil: "◈",
-    name: "State Ladder",
-    line: "Name where you are. See what's reachable.",
+    name: "Gather Flow",
+    line: "Collect what's scattered. Find the thread.",
     delay: 320,
   },
   {
     sigil: "✦",
-    name: "Pattern Mirror",
-    line: "See your emotional rhythms.",
+    name: "Future Self Pages",
+    line: "Write from the version of you who made it through.",
     delay: 400,
   },
   {
