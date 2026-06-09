@@ -19,15 +19,27 @@ export default function WaitlistModal({ open, onClose }: WaitlistModalProps) {
 
   if (!open) return null;
 
+  const FORMSPREE_ID = import.meta.env.VITE_FORMSPREE_ID as string | undefined;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!email.trim()) return;
     setStatus("submitting");
 
     try {
-      // Formspree endpoint — replace YOUR_FORM_ID with actual ID when ready
-      // Until then, we simulate success after a short delay
-      await new Promise((res) => setTimeout(res, 900));
+      if (FORMSPREE_ID) {
+        // Real Formspree submission
+        const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ name: name.trim(), email: email.trim(), _subject: "Inner Wake Waitlist" }),
+        });
+        if (!res.ok) throw new Error("Formspree error");
+      } else {
+        // Fallback: open mailto so no lead is lost before Formspree is wired
+        window.location.href = `mailto:hello@innerwake.live?subject=Waitlist%20Request&body=Name%3A%20${encodeURIComponent(name)}%0AEmail%3A%20${encodeURIComponent(email)}`;
+        await new Promise((res) => setTimeout(res, 400));
+      }
       setStatus("success");
     } catch {
       setStatus("error");

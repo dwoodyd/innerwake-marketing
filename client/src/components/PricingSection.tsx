@@ -5,6 +5,7 @@
    Voice: quiet, honest, no dark patterns.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
+import { useWaitlist } from "@/contexts/WaitlistContext";
 
 const FREE_FEATURES = [
   "Living Orb — all five state variants",
@@ -53,9 +54,10 @@ interface TierProps {
   founding?: boolean;
   visible: boolean;
   delay: number;
+  onCta: () => void;
 }
 
-function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, founding, visible, delay }: TierProps) {
+function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, founding, visible, delay, onCta }: TierProps) {
   return (
     <div
       style={{
@@ -183,12 +185,11 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
         ))}
       </div>
 
-      <a
-        href="https://innerwake.live"
-        target="_blank"
-        rel="noopener noreferrer"
+      <button
+        onClick={onCta}
         style={{
           display: "block",
+          width: "100%",
           textAlign: "center",
           padding: "0.75rem 1.5rem",
           border: `1px solid ${highlight ? "rgba(212, 168, 67, 0.7)" : "rgba(240, 236, 224, 0.15)"}`,
@@ -197,23 +198,23 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
           fontSize: "0.875rem",
           letterSpacing: "0.18em",
           color: highlight ? "rgba(212, 168, 67, 0.95)" : "rgba(240, 236, 224, 0.55)",
-          textDecoration: "none",
+          cursor: "pointer",
           transition: "all 250ms ease",
           marginBottom: "0.75rem",
         }}
         onMouseEnter={(e) => {
-          (e.target as HTMLElement).style.background = highlight
+          (e.currentTarget as HTMLElement).style.background = highlight
             ? "rgba(212, 168, 67, 0.2)"
             : "rgba(240, 236, 224, 0.05)";
         }}
         onMouseLeave={(e) => {
-          (e.target as HTMLElement).style.background = highlight
+          (e.currentTarget as HTMLElement).style.background = highlight
             ? "rgba(212, 168, 67, 0.12)"
             : "transparent";
         }}
       >
         {cta}
-      </a>
+      </button>
 
       <p
         style={{
@@ -234,6 +235,7 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
 export default function PricingSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
+  const { openWaitlist } = useWaitlist();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -326,6 +328,7 @@ export default function PricingSection() {
           ctaNote="Always available."
           visible={visible}
           delay={200}
+          onCta={openWaitlist}
         />
         <Tier
           label="PRO"
@@ -339,6 +342,7 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={350}
+          onCta={openWaitlist}
         />
         <Tier
           label="LIFETIME"
@@ -350,6 +354,7 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={500}
+          onCta={openWaitlist}
         />
       </div>
 
@@ -385,10 +390,8 @@ export default function PricingSection() {
           <p style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: "0.95rem", fontStyle: "italic", color: "rgba(240,236,224,0.45)", marginBottom: "0.75rem" }}>
             Best per-month value. Same Pro features, billed annually.
           </p>
-          <a
-            href="https://innerwake.live"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={openWaitlist}
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: "0.825rem",
@@ -396,13 +399,14 @@ export default function PricingSection() {
               color: "rgba(212, 168, 67, 0.8)",
               border: "1px solid rgba(212, 168, 67, 0.3)",
               padding: "0.45rem 1.1rem",
-              textDecoration: "none",
+              background: "transparent",
+              cursor: "pointer",
               transition: "all 250ms ease",
               display: "inline-block",
             }}
           >
             RESERVE ANNUAL RATE
-          </a>
+          </button>
         </div>
       </div>
 
