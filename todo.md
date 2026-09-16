@@ -1,0 +1,5 @@
+- [x] Audit every marketing-site BEGIN control and identify its current action.
+- [x] Route BEGIN controls directly to the signup/waitlist modal rather than the pricing section.
+- [x] Keep the Pricing navigation item as the intentional route for plan comparison.
+- [x] Verify the new conversion path: desktop navigation BEGIN opens the Founding Access waitlist modal without scrolling to Pricing.
+- [ ] Save a checkpoint for the conversion-flow update.
