@@ -1,5 +1,6 @@
-- [x] Audit every marketing-site BEGIN control and identify its current action.
-- [x] Route BEGIN controls directly to the signup/waitlist modal rather than the pricing section.
-- [x] Keep the Pricing navigation item as the intentional route for plan comparison.
-- [x] Verify the new conversion path: desktop navigation BEGIN opens the Founding Access waitlist modal without scrolling to Pricing.
-- [ ] Save a checkpoint for the conversion-flow update.
+- [x] Confirm the production direct-auth destination: https://app.innerwake.live/auth.
+- [x] Audit all acquisition CTAs currently opening the waitlist modal or pricing section.
+- [x] Route all acquisition CTAs directly to app.innerwake.live/auth.
+- [x] Keep Pricing as the explicit navigation route for plan comparison only.
+- [x] Verify direct-auth routing: header BEGIN navigates directly to the live Inner Wake authentication experience.
+- [ ] Save a checkpoint for the direct-auth routing update.

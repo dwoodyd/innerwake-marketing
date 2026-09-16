@@ -4,10 +4,9 @@
    "Most apps want your attention. Inner Wake wants your attention back."
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 export default function QuietPitchSection() {
-  const { openWaitlist } = useWaitlist();
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
 
@@ -98,7 +97,7 @@ export default function QuietPitchSection() {
         }}
       >
         <button
-          onClick={openWaitlist}
+          onClick={goToAppAuth}
           className="btn-gold"
           style={{ border: "none", cursor: "pointer" }}
         >

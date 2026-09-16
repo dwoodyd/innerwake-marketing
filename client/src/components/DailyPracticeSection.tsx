@@ -6,7 +6,7 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { ORB_VIDEOS, ORB_POSTER, ORB_STATES } from "@/lib/states";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 const RITUALS = [
   {
@@ -36,7 +36,6 @@ export default function DailyPracticeSection() {
   const orbVideoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   const [activeState, setActiveState] = useState(0);
-  const { openWaitlist } = useWaitlist();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -361,7 +360,7 @@ export default function DailyPracticeSection() {
         }}
       >
         <button
-          onClick={openWaitlist}
+          onClick={goToAppAuth}
           className="btn-gold"
           style={{ border: "none", cursor: "pointer" }}
         >

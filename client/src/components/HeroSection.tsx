@@ -17,10 +17,9 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { ORB_STATES, ORB_VIDEOS, MASTER_MARK, ORB_POSTER, type OrbState } from "@/lib/states";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 export default function HeroSection() {
-  const { openWaitlist } = useWaitlist();
   const [activeState, setActiveState] = useState<OrbState | null>(null);
   const [transitioning, setTransitioning] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -438,7 +437,7 @@ export default function HeroSection() {
 
         {/* Primary CTA — neutral, lets pricing section sell */}
         <button
-          onClick={openWaitlist}
+          onClick={goToAppAuth}
           className="btn-gold"
           style={{
             animation: "fadeUp 1.4s ease both",

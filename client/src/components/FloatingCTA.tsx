@@ -1,14 +1,13 @@
 /* ============================================================
    INNER WAKE — FloatingCTA
    Void Luminism: Persistent CTA, appears after 25% scroll.
-   Scrolls to pricing section — neutral copy, lets pricing sell.
+   Routes directly to app authentication — no conversion detour.
    ============================================================ */
 import { useEffect, useState } from "react";
 import { MASTER_MARK } from "@/lib/states";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 export default function FloatingCTA() {
-  const { openWaitlist } = useWaitlist();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -19,11 +18,6 @@ export default function FloatingCTA() {
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const scrollToPricing = (e: React.MouseEvent) => {
-    e.preventDefault();
-    openWaitlist();
-  };
 
   return (
     <div
@@ -39,7 +33,7 @@ export default function FloatingCTA() {
       }}
     >
       <button
-        onClick={scrollToPricing}
+        onClick={goToAppAuth}
         className="btn-gold"
         style={{
           boxShadow: "0 8px 40px rgba(212, 168, 67, 0.25)",
@@ -51,7 +45,7 @@ export default function FloatingCTA() {
           border: "none",
           cursor: "pointer",
         }}
-        aria-label="Join the waitlist"
+        aria-label="Create an Inner Wake account"
       >
         <img src={MASTER_MARK} alt="" aria-hidden="true" style={{ width: 18, height: 18, objectFit: "contain" }} />
         <span>BEGIN</span>

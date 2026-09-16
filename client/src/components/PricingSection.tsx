@@ -5,7 +5,7 @@
    Voice: quiet, honest, no dark patterns.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 const FREE_FEATURES = [
   "Living Orb — all five state variants",
@@ -235,7 +235,6 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
 export default function PricingSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
-  const { openWaitlist } = useWaitlist();
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -328,7 +327,7 @@ export default function PricingSection() {
           ctaNote="Always available."
           visible={visible}
           delay={200}
-          onCta={openWaitlist}
+          onCta={goToAppAuth}
         />
         <Tier
           label="PRO"
@@ -342,7 +341,7 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={350}
-          onCta={openWaitlist}
+          onCta={goToAppAuth}
         />
         <Tier
           label="LIFETIME"
@@ -354,7 +353,7 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={500}
-          onCta={openWaitlist}
+          onCta={goToAppAuth}
         />
       </div>
 
@@ -391,7 +390,7 @@ export default function PricingSection() {
             Best per-month value. Same Pro features, billed annually.
           </p>
           <button
-            onClick={openWaitlist}
+            onClick={goToAppAuth}
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: "0.825rem",

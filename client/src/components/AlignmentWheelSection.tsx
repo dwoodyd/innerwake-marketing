@@ -456,10 +456,7 @@ export default function AlignmentWheelSection() {
             <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
               <button
                 className="btn-gold"
-                onClick={() => {
-                  const el = document.getElementById("pricing");
-                  if (el) el.scrollIntoView({ behavior: "smooth" });
-                }}
+                onClick={() => window.location.assign("https://app.innerwake.live/auth")}
               >
                 <span>Begin your practice</span>
               </button>

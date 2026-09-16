@@ -3,6 +3,7 @@
    Void Luminism: The book that lives alongside the practice.
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
+import { goToAppAuth } from "@/lib/appAuth";
 
 export default function CompanionBookSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -145,10 +146,7 @@ export default function CompanionBookSection() {
 
           <button
             className="btn-ghost-gold"
-            onClick={() => {
-              const el = document.getElementById("pricing");
-              if (el) el.scrollIntoView({ behavior: "smooth" });
-            }}
+            onClick={goToAppAuth}
           >
             Become a founder member →
           </button>

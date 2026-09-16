@@ -4,12 +4,11 @@
    ============================================================ */
 import { useEffect, useState } from "react";
 import { MASTER_MARK } from "@/lib/states";
-import { useWaitlist } from "@/contexts/WaitlistContext";
+import { goToAppAuth } from "@/lib/appAuth";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const { openWaitlist } = useWaitlist();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -115,7 +114,7 @@ export default function Navigation() {
           ))}
 
           <button
-            onClick={openWaitlist}
+            onClick={goToAppAuth}
             className="btn-gold"
             style={{ padding: "0.6rem 1.5rem", fontSize: "0.8rem" }}
           >
@@ -198,7 +197,7 @@ export default function Navigation() {
             </button>
           ))}
           <button
-            onClick={openWaitlist}
+            onClick={goToAppAuth}
             className="btn-gold"
             style={{ marginTop: "1rem" }}
           >
