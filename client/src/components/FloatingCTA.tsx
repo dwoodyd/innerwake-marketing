@@ -31,9 +31,9 @@ export default function FloatingCTA() {
         transition: "opacity 400ms ease, transform 400ms ease",
         pointerEvents: visible ? "auto" : "none",
       }}
-    >
-      <button
-        onClick={goToAppAuth}
+      >
+        <button
+        onClick={() => goToAppAuth({ content: "floating_begin" })}
         className="btn-gold"
         style={{
           boxShadow: "0 8px 40px rgba(212, 168, 67, 0.25)",

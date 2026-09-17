@@ -6,6 +6,7 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 const FREE_FEATURES = [
   "Living Orb — all five state variants",
@@ -55,9 +56,10 @@ interface TierProps {
   visible: boolean;
   delay: number;
   onCta: () => void;
+  signInContent: string;
 }
 
-function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, founding, visible, delay, onCta }: TierProps) {
+function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, founding, visible, delay, onCta, signInContent }: TierProps) {
   return (
     <div
       style={{
@@ -228,6 +230,9 @@ function Tier({ label, price, sub, retail, features, cta, ctaNote, highlight, fo
       >
         {ctaNote}
       </p>
+      <div style={{ marginTop: "0.75rem", textAlign: "center" }}>
+        <MemberSignInLink content={signInContent} compact />
+      </div>
     </div>
   );
 }
@@ -327,7 +332,8 @@ export default function PricingSection() {
           ctaNote="Always available."
           visible={visible}
           delay={200}
-          onCta={goToAppAuth}
+          onCta={() => goToAppAuth({ content: "pricing_free", plan: "free" })}
+          signInContent="pricing_free_signin"
         />
         <Tier
           label="PRO"
@@ -341,7 +347,8 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={350}
-          onCta={goToAppAuth}
+          onCta={() => goToAppAuth({ content: "pricing_pro_monthly", plan: "pro-monthly" })}
+          signInContent="pricing_pro_monthly_signin"
         />
         <Tier
           label="LIFETIME"
@@ -353,7 +360,8 @@ export default function PricingSection() {
           founding
           visible={visible}
           delay={500}
-          onCta={goToAppAuth}
+          onCta={() => goToAppAuth({ content: "pricing_lifetime", plan: "lifetime" })}
+          signInContent="pricing_lifetime_signin"
         />
       </div>
 
@@ -390,7 +398,7 @@ export default function PricingSection() {
             Best per-month value. Same Pro features, billed annually.
           </p>
           <button
-            onClick={goToAppAuth}
+            onClick={() => goToAppAuth({ content: "pricing_pro_annual", plan: "pro-annual" })}
             style={{
               fontFamily: "'Cormorant Garamond', serif",
               fontSize: "0.825rem",
@@ -406,6 +414,9 @@ export default function PricingSection() {
           >
             RESERVE ANNUAL RATE
           </button>
+          <div style={{ marginTop: "0.75rem" }}>
+            <MemberSignInLink content="pricing_pro_annual_signin" compact />
+          </div>
         </div>
       </div>
 

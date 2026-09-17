@@ -6,6 +6,8 @@
    Scale: Forced → Possible → Believable → True → Alive
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
+import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 const PHASES = [
   {
@@ -453,13 +455,16 @@ export default function AlignmentWheelSection() {
               <br />
               Inner Wake gives you twelve.
             </p>
-            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-              <button
-                className="btn-gold"
-                onClick={() => window.location.assign("https://app.innerwake.live/auth")}
-              >
-                <span>Begin your practice</span>
-              </button>
+            <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap", alignItems: "center" }}>
+              <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}>
+                <button
+                  className="btn-gold"
+                  onClick={() => goToAppAuth({ content: "wheel_begin" })}
+                >
+                  <span>Begin your practice</span>
+                </button>
+                <MemberSignInLink content="wheel_signin" />
+              </div>
               <button
                 className="btn-ghost-gold"
                 onClick={handleReset}

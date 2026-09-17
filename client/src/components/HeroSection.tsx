@@ -18,6 +18,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ORB_STATES, ORB_VIDEOS, MASTER_MARK, ORB_POSTER, type OrbState } from "@/lib/states";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 export default function HeroSection() {
   const [activeState, setActiveState] = useState<OrbState | null>(null);
@@ -436,18 +437,25 @@ export default function HeroSection() {
         </div>
 
         {/* Primary CTA — neutral, lets pricing section sell */}
-        <button
-          onClick={goToAppAuth}
-          className="btn-gold"
+        <div
           style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "0.85rem",
             animation: "fadeUp 1.4s ease both",
             animationDelay: "1.1s",
-            border: "none",
-            cursor: "pointer",
           }}
         >
-          BEGIN YOUR PRACTICE
-        </button>
+          <button
+            onClick={() => goToAppAuth({ content: "hero_begin" })}
+            className="btn-gold"
+            style={{ border: "none", cursor: "pointer" }}
+          >
+            BEGIN YOUR PRACTICE
+          </button>
+          <MemberSignInLink content="hero_signin" />
+        </div>
 
         <p
           className="font-label"

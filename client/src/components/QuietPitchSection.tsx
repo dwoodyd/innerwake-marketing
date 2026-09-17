@@ -5,6 +5,7 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 export default function QuietPitchSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -95,14 +96,15 @@ export default function QuietPitchSection() {
           alignItems: "center",
           gap: "1rem",
         }}
-      >
-        <button
-          onClick={goToAppAuth}
+        >
+          <button
+          onClick={() => goToAppAuth({ content: "quiet_lifetime", plan: "lifetime" })}
           className="btn-gold"
           style={{ border: "none", cursor: "pointer" }}
         >
           Begin your practice — $99 for life
         </button>
+        <MemberSignInLink content="quiet_signin" />
         <p
           className="font-label"
           style={{ color: "rgba(122, 112, 96, 0.6)", fontSize: "0.75rem" }}

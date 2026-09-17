@@ -3,6 +3,7 @@
    Void Luminism: Small. Quiet. Three things.
    ============================================================ */
 import { MASTER_MARK } from "@/lib/states";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 export default function Footer() {
   return (
@@ -90,6 +91,8 @@ export default function Footer() {
             Companion book: <em>Before the Words</em> by DeWayne Woods
           </p>
         </div>
+
+        <MemberSignInLink content="footer_signin" compact />
 
         {/* Legal links */}
         <div

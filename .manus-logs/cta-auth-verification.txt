@@ -1,0 +1,8 @@
+Authentication handoff verification — 2026-09-17
+
+- https://app.innerwake.live/auth loads the public Inner Wake entry screen.
+- Its “I already have an account” control opens the app’s dedicated “Welcome back” sign-in screen.
+- The app does not currently consume tested mode or plan query parameters; ?mode=signin still loads the public entry screen.
+- The live app feature bundle contains no application-level plan, tier, checkout, URLSearchParams, or location.search handling for the marketing handoff.
+- Marketing handoffs now preserve selected plan values in the documented marketing query parameter: plan=free, plan=pro-monthly, plan=pro-annual, or plan=lifetime. Every acquisition handoff also includes utm_source=innerwake.live and a short unique utm_content label.
+- Marketing member links deliberately target the app’s supported /auth entry point, which presents the app-owned “I already have an account” sign-in step, rather than sending an unsupported auth-mode query parameter.

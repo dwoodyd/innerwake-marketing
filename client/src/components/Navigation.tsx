@@ -5,6 +5,7 @@
 import { useEffect, useState } from "react";
 import { MASTER_MARK } from "@/lib/states";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -78,7 +79,6 @@ export default function Navigation() {
         {/* Desktop nav links */}
         <div
           style={{
-            display: "flex",
             gap: "2.5rem",
             alignItems: "center",
           }}
@@ -113,13 +113,16 @@ export default function Navigation() {
             </button>
           ))}
 
-          <button
-            onClick={goToAppAuth}
-            className="btn-gold"
-            style={{ padding: "0.6rem 1.5rem", fontSize: "0.8rem" }}
-          >
-            <span>BEGIN</span>
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+            <MemberSignInLink content="nav_signin_desktop" compact />
+            <button
+              onClick={() => goToAppAuth({ content: "nav_begin_desktop" })}
+              className="btn-gold"
+              style={{ padding: "0.6rem 1.5rem", fontSize: "0.8rem" }}
+            >
+              <span>BEGIN</span>
+            </button>
+          </div>
         </div>
 
         {/* Mobile menu button */}
@@ -196,13 +199,15 @@ export default function Navigation() {
               {item.label}
             </button>
           ))}
-          <button
-            onClick={goToAppAuth}
-            className="btn-gold"
-            style={{ marginTop: "1rem" }}
-          >
-            <span>Begin</span>
-          </button>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.75rem", marginTop: "1rem" }}>
+            <button
+              onClick={() => goToAppAuth({ content: "nav_begin_mobile" })}
+              className="btn-gold"
+            >
+              <span>Begin</span>
+            </button>
+            <MemberSignInLink content="nav_signin_mobile" compact />
+          </div>
         </div>
       )}
     </>

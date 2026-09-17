@@ -4,6 +4,7 @@
    ============================================================ */
 import { useEffect, useRef, useState } from "react";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 export default function CompanionBookSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -144,12 +145,15 @@ export default function CompanionBookSection() {
             Founder members receive a download when it releases.
           </p>
 
-          <button
-            className="btn-ghost-gold"
-            onClick={goToAppAuth}
-          >
-            Become a founder member →
-          </button>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "0.85rem" }}>
+            <button
+              className="btn-ghost-gold"
+              onClick={() => goToAppAuth({ content: "book_founder" })}
+            >
+              Become a founder member →
+            </button>
+            <MemberSignInLink content="book_signin" />
+          </div>
         </div>
       </div>
 

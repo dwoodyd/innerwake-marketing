@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ORB_VIDEOS, ORB_POSTER, ORB_STATES } from "@/lib/states";
 import { goToAppAuth } from "@/lib/appAuth";
+import MemberSignInLink from "@/components/MemberSignInLink";
 
 const RITUALS = [
   {
@@ -359,13 +360,16 @@ export default function DailyPracticeSection() {
           transition: "opacity 700ms 600ms ease, transform 700ms 600ms ease",
         }}
       >
-        <button
-          onClick={goToAppAuth}
-          className="btn-gold"
-          style={{ border: "none", cursor: "pointer" }}
-        >
-          Start the daily practice →
-        </button>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "0.85rem" }}>
+          <button
+            onClick={() => goToAppAuth({ content: "daily_begin" })}
+            className="btn-gold"
+            style={{ border: "none", cursor: "pointer" }}
+          >
+            Start the daily practice →
+          </button>
+          <MemberSignInLink content="daily_signin" />
+        </div>
       </div>
 
       <style>{`
